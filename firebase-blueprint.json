@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 32, "pattern": "^[a-zA-Z0-9_]+$" },
+        "displayName": { "type": "string", "maxLength": 64 },
+        "email": { "type": "string", "maxLength": 128 },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "avatarUrl": { "type": "string", "maxLength": 1024 },
+        "avatarColor": { "type": "string", "maxLength": 32 },
+        "bio": { "type": "string", "maxLength": 256 },
+        "status": { "type": "string", "enum": ["online", "idle", "dnd", "offline"] },
+        "discoverableByContact": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "username", "displayName", "status", "createdAt"]
+    },
+    "Community": {
+      "title": "Community",
+      "description": "Community server representation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 500 },
+        "iconUrl": { "type": "string", "maxLength": 1024 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "memberCount": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "name", "ownerId", "visibility", "createdAt"]
+    },
+    "CommunityMember": {
+      "title": "CommunityMember",
+      "description": "Member association and role within a community",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "communityId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["owner", "admin", "moderator", "member"] },
+        "joinedAt": { "type": "number" }
+      },
+      "required": ["id", "communityId", "userId", "role", "joinedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Text, voice, or forum channel within a community",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "communityId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9_-]+$" },
+        "topic": { "type": "string", "maxLength": 256 },
+        "type": { "type": "string", "enum": ["text", "voice", "video", "forum", "media", "announcement"] },
+        "isPrivate": { "type": "boolean" },
+        "position": { "type": "number" }
+      },
+      "required": ["id", "communityId", "name", "type", "position"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Real-time chat message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "channelId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 64 },
+        "authorAvatar": { "type": "string", "maxLength": 1024 },
+        "authorColor": { "type": "string", "maxLength": 32 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "isPinned": { "type": "boolean" },
+        "isEdited": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "authorId", "authorName", "content", "createdAt"]
+    },
+    "DirectConversation": {
+      "title": "DirectConversation",
+      "description": "Direct message or group chat conversation between users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "participantIds": { "type": "array" },
+        "isGroup": { "type": "boolean" },
+        "name": { "type": "string", "maxLength": 64 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "participantIds", "isGroup", "updatedAt", "createdAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Individual direct message in a 1-to-1 or group conversation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 64 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "conversationId", "authorId", "authorName", "content", "createdAt"]
+    },
+    "Invite": {
+      "title": "Invite",
+      "description": "Community invite code link",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32 },
+        "communityId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "number" },
+        "expiresAt": { "type": "number" },
+        "maxUses": { "type": "number" },
+        "uses": { "type": "number" }
+      },
+      "required": ["code", "communityId", "createdBy", "createdAt", "uses"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Public user profiles"
+    },
+    "/communities/{communityId}": {
+      "schema": { "$ref": "#/entities/Community" },
+      "description": "Communities directory"
+    },
+    "/communities/{communityId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/CommunityMember" },
+      "description": "Members belonging to a community"
+    },
+    "/communities/{communityId}/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Channels belonging to a community"
+    },
+    "/channels/{channelId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Channel message stream"
+    },
+    "/direct_conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/DirectConversation" },
+      "description": "Direct conversation metadata"
+    },
+    "/direct_conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Direct messages between participants"
+    },
+    "/invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/Invite" },
+      "description": "Community invite codes"
+    }
+  }
+}

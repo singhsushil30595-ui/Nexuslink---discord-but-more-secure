@@ -1,0 +1,10 @@
+{
+  "name": "PulseGrid",
+  "description": "A modern, high-performance real-time community communication platform featuring text channels, voice & video rooms, direct messaging, role-based permissions, and rich media sharing.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "display-capture"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
