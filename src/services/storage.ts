@@ -62,6 +62,7 @@ const DEFAULT_SETTINGS: UserSettings = {
   echoCancellation: true,
   fontSize: 'md',
   allowDMsFromCommunity: true,
+  chatBackgroundVideo: 'https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-background-1610-large.mp4',
 };
 
 // Cross-tab broadcast channel for instant multi-window sync

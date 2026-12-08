@@ -65,6 +65,7 @@ export const ServerSettingsModal: React.FC = () => {
   const handleSaveRole = () => {
     if (!editingRole) return;
     updateRole(editingRole.id, editingRole);
+    addToast('Role saved successfully', 'success');
   };
 
   const handleCreateNewRole = () => {
@@ -118,17 +119,19 @@ export const ServerSettingsModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 sm:p-6">
-      <div className="w-full max-w-5xl bg-slate-950 border border-white/10 rounded-3xl shadow-2xl flex flex-col md:flex-row h-[85vh] overflow-hidden animate-in fade-in zoom-in-95">
+      <div className="w-full max-w-5xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-3xl shadow-2xl flex flex-col md:flex-row h-[85vh] overflow-hidden animate-in fade-in zoom-in-95">
         {/* Navigation Rail */}
-        <div className="w-full md:w-56 bg-slate-900/80 border-r border-white/5 p-4 flex flex-col gap-1 shrink-0">
-          <div className="px-3 py-2 text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-1 truncate">
+        <div className="w-full md:w-56 bg-[var(--bg-rail)] border-r border-[var(--border-subtle)] p-4 flex flex-col gap-1 shrink-0">
+          <div className="px-3 py-2 text-[11px] font-bold text-[var(--text-muted)] tracking-wider uppercase mb-1 truncate">
             {currentCommunity.name}
           </div>
 
           <button
             onClick={() => setActiveTab('overview')}
-            className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-              activeTab === 'overview' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white hover:bg-white/5'
+            className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === 'overview'
+                ? 'water-pill'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/5'
             }`}
           >
             <Sliders className="w-4 h-4" />
@@ -137,8 +140,10 @@ export const ServerSettingsModal: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('roles')}
-            className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-              activeTab === 'roles' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white hover:bg-white/5'
+            className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === 'roles'
+                ? 'water-pill'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/5'
             }`}
           >
             <Shield className="w-4 h-4" />
@@ -147,8 +152,10 @@ export const ServerSettingsModal: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('audit')}
-            className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-              activeTab === 'audit' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white hover:bg-white/5'
+            className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === 'audit'
+                ? 'water-pill'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/5'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -157,8 +164,10 @@ export const ServerSettingsModal: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('bans')}
-            className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-              activeTab === 'bans' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white hover:bg-white/5'
+            className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === 'bans'
+                ? 'water-pill'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/5'
             }`}
           >
             <UserX className="w-4 h-4" />
@@ -167,15 +176,17 @@ export const ServerSettingsModal: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('invites')}
-            className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-              activeTab === 'invites' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white hover:bg-white/5'
+            className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === 'invites'
+                ? 'water-pill'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/5'
             }`}
           >
             <Link className="w-4 h-4" />
             <span>Invites</span>
           </button>
 
-          <div className="mt-auto pt-4 border-t border-white/5">
+          <div className="mt-auto pt-4 border-t border-[var(--border-subtle)]">
             <button
               onClick={() => {
                 if (window.confirm(`Are you sure you want to delete "${currentCommunity.name}"? This cannot be undone.`)) {
@@ -183,7 +194,7 @@ export const ServerSettingsModal: React.FC = () => {
                   setIsServerSettingsOpen(false);
                 }
               }}
-              className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors w-full"
+              className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/10 w-full transition-colors cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
               <span>Delete Server</span>
@@ -191,57 +202,64 @@ export const ServerSettingsModal: React.FC = () => {
           </div>
         </div>
 
-        {/* Content Pane */}
-        <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6 custom-scrollbar relative bg-[#0b0e17]">
-          {/* Close button */}
-          <button
-            onClick={() => setIsServerSettingsOpen(false)}
-            className="absolute top-6 right-6 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-            aria-label="Close server settings"
-          >
-            <X className="w-5 h-5" />
-          </button>
+        {/* Content Area */}
+        <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6 custom-scrollbar bg-[var(--bg-canvas)]">
+          {/* Header */}
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--border-subtle)]">
+            <div>
+              <h1 className="text-xl font-bold text-[var(--text-primary)] tracking-tight">
+                {activeTab === 'overview' && 'Server Overview'}
+                {activeTab === 'roles' && 'Roles & Permissions'}
+                {activeTab === 'audit' && 'Audit Log'}
+                {activeTab === 'bans' && 'Banned Members'}
+                {activeTab === 'invites' && 'Active Invites'}
+              </h1>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                Manage and customize {currentCommunity.name} settings.
+              </p>
+            </div>
+            <button
+              onClick={() => setIsServerSettingsOpen(false)}
+              className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors cursor-pointer"
+              aria-label="Close server settings"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 
           {/* TAB: Overview */}
           {activeTab === 'overview' && (
-            <div className="flex flex-col gap-5 max-w-xl">
+            <div className="flex flex-col gap-4 max-w-lg">
               <div>
-                <h2 className="text-xl font-bold text-white tracking-tight">Server Overview</h2>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Update server identity, descriptions, and safety verification.
-                </p>
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-300 mb-1 block">Server Name</label>
+                <label className="text-xs font-semibold text-[var(--text-secondary)] mb-1 block">Server Name</label>
                 <input
                   type="text"
                   value={serverName}
                   onChange={(e) => setServerName(e.target.value)}
-                  className="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-sky-500"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-300 mb-1 block">Server Description</label>
+                <label className="text-xs font-semibold text-[var(--text-secondary)] mb-1 block">Server Description</label>
                 <textarea
                   rows={3}
                   value={serverDescription}
                   onChange={(e) => setServerDescription(e.target.value)}
-                  className="w-full bg-slate-900 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-3 text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-sky-500"
                 />
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-900 border border-white/10 flex flex-col gap-2">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">Safety & Moderation</span>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+              <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex flex-col gap-2">
+                <span className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider">Safety & Moderation</span>
+                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
                   Explicit media filter is set to <strong>Scan all media from members</strong>. Slow mode: 0s.
                 </p>
               </div>
 
               <button
                 onClick={() => addToast('Server overview updated', 'success')}
-                className="self-start px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors flex items-center gap-1.5"
+                className="self-start px-5 py-2.5 rounded-xl water-btn-primary text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Changes</span>
@@ -254,15 +272,15 @@ export const ServerSettingsModal: React.FC = () => {
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-xl font-bold text-white tracking-tight">Roles & Permissions</h2>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <h2 className="text-xl font-bold text-[var(--text-primary)] tracking-tight">Roles & Permissions</h2>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     Configure granular permissions and hierarchy for server members.
                   </p>
                 </div>
 
                 <button
                   onClick={handleCreateNewRole}
-                  className="px-3.5 py-1.5 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-500 flex items-center gap-1.5 shadow-md"
+                  className="px-4 py-2 water-btn-primary text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-md"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Create Role</span>
@@ -276,10 +294,10 @@ export const ServerSettingsModal: React.FC = () => {
                     <button
                       key={role.id}
                       onClick={() => handleSelectRole(role)}
-                      className={`flex items-center justify-between p-2.5 rounded-xl border text-left transition-colors ${
+                      className={`flex items-center justify-between p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
                         selectedRoleId === role.id
-                          ? 'border-indigo-500 bg-indigo-600/20 text-white'
-                          : 'border-white/5 bg-slate-900 text-slate-300 hover:bg-white/5'
+                          ? 'border-sky-400 bg-sky-500/15 text-[var(--text-primary)]'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-white/5'
                       }`}
                     >
                       <div className="flex items-center gap-2">
@@ -295,19 +313,19 @@ export const ServerSettingsModal: React.FC = () => {
 
                 {/* Role Details & Permissions */}
                 {editingRole && (
-                  <div className="col-span-2 bg-slate-900 border border-white/10 rounded-2xl p-5 flex flex-col gap-4 max-h-[550px] overflow-y-auto custom-scrollbar">
+                  <div className="col-span-2 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-5 flex flex-col gap-4 max-h-[550px] overflow-y-auto custom-scrollbar">
                     <div className="flex items-center justify-between">
                       <div className="flex-1 pr-4">
-                        <label className="text-[11px] font-semibold text-slate-400 mb-1 block">Role Name</label>
+                        <label className="text-[11px] font-semibold text-[var(--text-muted)] mb-1 block">Role Name</label>
                         <input
                           type="text"
                           value={editingRole.name}
                           onChange={(e) => setEditingRole({ ...editingRole, name: e.target.value })}
-                          className="w-full bg-slate-800 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                          className="w-full bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl px-3 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-sky-500"
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] font-semibold text-slate-400 mb-1 block">Color</label>
+                        <label className="text-[11px] font-semibold text-[var(--text-muted)] mb-1 block">Color</label>
                         <input
                           type="color"
                           value={editingRole.color}
@@ -317,41 +335,41 @@ export const ServerSettingsModal: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="flex flex-col gap-2.5 border-t border-white/10 pt-3">
-                      <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                    <div className="flex flex-col gap-2.5 border-t border-[var(--border-subtle)] pt-3">
+                      <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">
                         Role Permissions
                       </span>
 
                       {permissionList.map((perm) => (
                         <label
                           key={perm.key}
-                          className="flex items-start justify-between p-2 rounded-xl bg-slate-800/40 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                          className="flex items-start justify-between p-2 rounded-xl bg-[var(--bg-canvas)] hover:border-sky-500/30 border border-transparent transition-colors cursor-pointer"
                         >
                           <div className="pr-4">
-                            <div className="text-xs font-semibold text-white">{perm.label}</div>
-                            <div className="text-[10px] text-slate-400 mt-0.5">{perm.desc}</div>
+                            <div className="text-xs font-semibold text-[var(--text-primary)]">{perm.label}</div>
+                            <div className="text-[10px] text-[var(--text-muted)] mt-0.5">{perm.desc}</div>
                           </div>
                           <input
                             type="checkbox"
                             checked={Boolean(editingRole.permissions[perm.key])}
                             onChange={() => handlePermissionToggle(perm.key)}
-                            className="w-4 h-4 mt-1 accent-indigo-600 rounded"
+                            className="w-4 h-4 mt-1 accent-sky-500 rounded"
                           />
                         </label>
                       ))}
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 border-t border-white/10">
+                    <div className="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)]">
                       <button
                         onClick={() => deleteRole(editingRole.id)}
-                        className="px-3 py-1.5 rounded-lg text-rose-400 hover:bg-rose-500/10 text-xs font-semibold"
+                        className="px-3 py-1.5 rounded-lg text-rose-400 hover:bg-rose-500/10 text-xs font-semibold cursor-pointer"
                       >
                         Delete Role
                       </button>
 
                       <button
                         onClick={handleSaveRole}
-                        className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold"
+                        className="px-5 py-2 water-btn-primary text-white rounded-xl text-xs font-semibold cursor-pointer"
                       >
                         Save Role
                       </button>
@@ -366,42 +384,42 @@ export const ServerSettingsModal: React.FC = () => {
           {activeTab === 'audit' && (
             <div className="flex flex-col gap-4">
               <div>
-                <h2 className="text-xl font-bold text-white tracking-tight">Audit Logs</h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <h2 className="text-xl font-bold text-[var(--text-primary)] tracking-tight">Audit Logs</h2>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
                   Tamper-proof record of all moderation, channel, and permission actions.
                 </p>
               </div>
 
               <div className="flex flex-col gap-2">
                 {communityAuditLogs.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-slate-500">
+                  <div className="p-8 text-center text-xs text-[var(--text-muted)]">
                     No moderation actions recorded yet.
                   </div>
                 ) : (
                   communityAuditLogs.map((log) => (
                     <div
                       key={log.id}
-                      className="p-3.5 rounded-2xl bg-slate-900 border border-white/5 flex flex-col gap-1"
+                      className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex flex-col gap-1"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-indigo-400">{log.action}</span>
-                          <span className="text-xs text-slate-300">by <strong>{log.actorName}</strong></span>
+                          <span className="text-xs font-bold text-sky-400">{log.action}</span>
+                          <span className="text-xs text-[var(--text-secondary)]">by <strong>{log.actorName}</strong></span>
                         </div>
-                        <span className="text-[11px] text-slate-400 font-mono">
+                        <span className="text-[11px] text-[var(--text-muted)] font-mono">
                           {formatTimeAgo(log.timestamp, Date.now())}
                         </span>
                       </div>
                       {log.targetName && (
-                        <div className="text-xs text-slate-300">
-                          Target: <span className="font-semibold text-white">{log.targetName}</span>
+                        <div className="text-xs text-[var(--text-secondary)]">
+                          Target: <span className="font-semibold text-[var(--text-primary)]">{log.targetName}</span>
                         </div>
                       )}
                       {log.reason && (
-                        <div className="text-xs text-slate-400 italic">"{log.reason}"</div>
+                        <div className="text-xs text-[var(--text-muted)] italic">"{log.reason}"</div>
                       )}
                       {log.details && (
-                        <div className="text-[11px] text-slate-400 font-mono">{log.details}</div>
+                        <div className="text-[11px] text-[var(--text-muted)] font-mono">{log.details}</div>
                       )}
                     </div>
                   ))
@@ -414,33 +432,33 @@ export const ServerSettingsModal: React.FC = () => {
           {activeTab === 'bans' && (
             <div className="flex flex-col gap-4">
               <div>
-                <h2 className="text-xl font-bold text-white tracking-tight">Banned Users</h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <h2 className="text-xl font-bold text-[var(--text-primary)] tracking-tight">Banned Users</h2>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
                   Manage accounts prohibited from re-entering this community.
                 </p>
               </div>
 
               <div className="flex flex-col gap-2">
                 {communityBans.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-slate-500">
+                  <div className="p-8 text-center text-xs text-[var(--text-muted)]">
                     No members are currently banned from this server.
                   </div>
                 ) : (
                   communityBans.map((ban) => (
                     <div
                       key={ban.id}
-                      className="p-3.5 rounded-2xl bg-slate-900 border border-white/5 flex items-center justify-between"
+                      className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between"
                     >
                       <div>
-                        <div className="text-xs font-bold text-white">{ban.userName}</div>
+                        <div className="text-xs font-bold text-[var(--text-primary)]">{ban.userName}</div>
                         <div className="text-[11px] text-rose-400 mt-0.5">Reason: {ban.reason}</div>
-                        <div className="text-[10px] text-slate-400 font-mono">
+                        <div className="text-[10px] text-[var(--text-muted)] font-mono">
                           Banned by {ban.bannedBy} · {formatTimeAgo(ban.bannedAt, Date.now())}
                         </div>
                       </div>
                       <button
                         onClick={() => unbanMember(ban.userId)}
-                        className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition-colors"
+                        className="px-3 py-1.5 rounded-xl bg-[var(--bg-canvas)] hover:bg-white/10 text-xs font-semibold text-[var(--text-primary)] transition-colors cursor-pointer"
                       >
                         Revoke Ban
                       </button>
@@ -456,14 +474,14 @@ export const ServerSettingsModal: React.FC = () => {
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-xl font-bold text-white tracking-tight">Invite Links</h2>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <h2 className="text-xl font-bold text-[var(--text-primary)] tracking-tight">Invite Links</h2>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     Track invite link usage counts and create new codes.
                   </p>
                 </div>
                 <button
                   onClick={() => createInvite(currentCommunity.id)}
-                  className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5"
+                  className="px-4 py-2 water-btn-primary text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Generate New Link</span>
@@ -474,12 +492,12 @@ export const ServerSettingsModal: React.FC = () => {
                 {currentCommunity.invites.map((inv) => (
                   <div
                     key={inv.code}
-                    className="p-3.5 rounded-2xl bg-slate-900 border border-white/5 flex items-center justify-between"
+                    className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between"
                   >
                     <div>
-                      <div className="text-xs font-mono font-bold text-indigo-300">{inv.code}</div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">
-                        Used <strong className="text-white font-mono">{inv.uses}</strong> times ·{' '}
+                      <div className="text-xs font-mono font-bold text-sky-400">{inv.code}</div>
+                      <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                        Used <strong className="text-[var(--text-primary)] font-mono">{inv.uses}</strong> times ·{' '}
                         {inv.expiresAt ? `Expires in ${formatTimeAgo(inv.expiresAt, Date.now())}` : 'Never expires'}
                       </div>
                     </div>
@@ -488,7 +506,7 @@ export const ServerSettingsModal: React.FC = () => {
                         navigator.clipboard.writeText(inv.code);
                         addToast(`Copied invite code ${inv.code}`, 'info');
                       }}
-                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl"
+                      className="px-3.5 py-1.5 bg-[var(--bg-canvas)] hover:border-sky-500/40 border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-semibold rounded-xl cursor-pointer"
                     >
                       Copy Code
                     </button>

@@ -171,6 +171,7 @@ export interface Message {
   attachments?: Attachment[];
   replyTo?: MessageReply;
   reactions: Record<string, ReactionGroup>;
+  readBy?: string[];
   isPinned: boolean;
   isEdited: boolean;
   createdAt: number;
@@ -305,6 +306,7 @@ export interface UserSettings {
   echoCancellation: boolean;
   fontSize: 'sm' | 'md' | 'lg';
   allowDMsFromCommunity: boolean;
+  chatBackgroundVideo?: string;
 }
 
 export interface WsMessagePayload {

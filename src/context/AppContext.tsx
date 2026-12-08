@@ -163,6 +163,8 @@ interface AppContextValue {
   setIsFindFriendsOpen: (open: boolean) => void;
   isDownloadApkOpen: boolean;
   setIsDownloadApkOpen: (open: boolean) => void;
+  isCloudSqlDashboardOpen: boolean;
+  setIsCloudSqlDashboardOpen: (open: boolean) => void;
   mobileSidebarOpen: boolean;
   setMobileSidebarOpen: (open: boolean) => void;
   mobileMemberListOpen: boolean;
@@ -212,6 +214,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isPinnedModalOpen, setIsPinnedModalOpen] = useState(false);
   const [isFindFriendsOpen, setIsFindFriendsOpen] = useState(false);
   const [isDownloadApkOpen, setIsDownloadApkOpen] = useState(false);
+  const [isCloudSqlDashboardOpen, setIsCloudSqlDashboardOpen] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [mobileMemberListOpen, setMobileMemberListOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -1553,6 +1556,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsFindFriendsOpen,
     isDownloadApkOpen,
     setIsDownloadApkOpen,
+    isCloudSqlDashboardOpen,
+    setIsCloudSqlDashboardOpen,
     mobileSidebarOpen,
     setMobileSidebarOpen,
     mobileMemberListOpen,

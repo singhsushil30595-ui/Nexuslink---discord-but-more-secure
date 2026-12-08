@@ -17,7 +17,7 @@ import { CreateCommunityModal } from './components/modals/CreateCommunityModal.t
 import { InviteModal } from './components/modals/InviteModal.tsx';
 import { UserProfileModal } from './components/modals/UserProfileModal.tsx';
 import { FindFriendsModal } from './components/modals/FindFriendsModal.tsx';
-import { DownloadApkModal } from './components/modals/DownloadApkModal.tsx';
+import { CloudSqlDashboardModal } from './components/modals/CloudSqlDashboardModal.tsx';
 import { CommunityDiscovery } from './components/discovery/CommunityDiscovery.tsx';
 import { ToastContainer } from './components/common/ToastContainer.tsx';
 import { SplashScreen } from './components/auth/SplashScreen.tsx';
@@ -65,16 +65,16 @@ const AppShell: React.FC = () => {
   // Apply theme class to root
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove('theme-dark', 'theme-midnight', 'theme-light');
+    root.classList.remove('theme-dark', 'theme-midnight', 'theme-light', 'dark');
     if (settings.theme === 'midnight') {
-      root.classList.add('theme-midnight');
+      root.classList.add('theme-midnight', 'dark');
       document.body.style.backgroundColor = '#000000';
     } else if (settings.theme === 'light') {
       root.classList.add('theme-light');
-      document.body.style.backgroundColor = '#f8fafc';
+      document.body.style.backgroundColor = '#ffffff';
     } else {
-      root.classList.add('theme-dark');
-      document.body.style.backgroundColor = '#090d16';
+      root.classList.add('theme-dark', 'dark');
+      document.body.style.backgroundColor = '#313338';
     }
   }, [settings.theme]);
 
@@ -91,9 +91,9 @@ const AppShell: React.FC = () => {
   // If restoring persistent cloud session from Firebase Auth / Firestore
   if (isAuthChecking) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-[#07090e] text-white">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors">
         <div className="relative flex items-center justify-center mb-4">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/30 animate-pulse">
+          <div className="w-16 h-16 water-bubble flex items-center justify-center shadow-lg shadow-sky-500/25 animate-pulse">
             <span className="text-2xl font-black tracking-tighter text-white">PG</span>
           </div>
         </div>
@@ -107,7 +107,7 @@ const AppShell: React.FC = () => {
   // If unauthenticated, show Welcome & Authentication Experience
   if (!isAuthenticated) {
     return (
-      <div className="relative min-h-screen bg-[#07090e] text-white overflow-hidden flex flex-col">
+      <div className="relative min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-hidden flex flex-col transition-colors">
         <OtpNotificationBanner />
         <WelcomeScreen
           onCreateAccount={() => {
@@ -164,7 +164,18 @@ const AppShell: React.FC = () => {
   const shouldShowHomeScreen = !currentCommunity && !currentConversationId && activeTab === 'home';
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden font-sans text-slate-100 bg-[#090d16] select-none relative">
+    <div className="flex flex-col h-screen w-screen overflow-hidden font-sans text-[var(--text-primary)] bg-[var(--bg-canvas)] select-none relative transition-colors">
+      {/* Real Video Background: Flowing yellow, pink, and bluish aurora */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="fixed inset-0 w-full h-full object-cover pointer-events-none z-[-1] opacity-45 mix-blend-screen"
+      >
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-colorful-aurora-borealis-in-the-sky-42862-large.mp4" type="video/mp4" />
+      </video>
+
       {/* Global simulated SMS verification banner */}
       <OtpNotificationBanner />
 
@@ -199,7 +210,7 @@ const AppShell: React.FC = () => {
 
           {/* Content Body */}
           <div className="flex-1 flex overflow-hidden">
-            <main className="flex-1 flex flex-col min-w-0 h-full relative overflow-hidden bg-[#07090e]">
+            <main className="flex-1 flex flex-col min-w-0 h-full relative overflow-hidden bg-[var(--bg-canvas)]">
               {shouldShowHomeScreen ? (
                 <HomeScreen />
               ) : isVoiceActiveInCurrentChannel ? (
@@ -237,7 +248,7 @@ const AppShell: React.FC = () => {
       <InviteModal />
       <UserProfileModal />
       <FindFriendsModal />
-      <DownloadApkModal />
+      <CloudSqlDashboardModal />
       <PinnedMessagesModal />
       <CommunityDiscovery />
       <ToastContainer />

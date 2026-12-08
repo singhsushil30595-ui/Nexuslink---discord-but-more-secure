@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Camera, Sparkles, Check, ArrowRight } from 'lucide-react';
+import { User, Sparkles, ArrowRight } from 'lucide-react';
 import { authService } from '../../services/authService.ts';
 import type { User as UserType } from '../../types/index.ts';
 
@@ -9,13 +9,13 @@ interface ProfileSetupModalProps {
 }
 
 const AVATAR_COLORS = [
-  '#7c3aed', // Purple/Violet
-  '#6366f1', // Indigo
-  '#3b82f6', // Blue
-  '#10b981', // Emerald
-  '#14b8a6', // Teal
+  '#0284c7', // Sky Blue
+  '#0ea5e9', // Ocean Blue
+  '#38bdf8', // Light Water Blue
+  '#06b6d4', // Cyan
+  '#3b82f6', // Discord Blurple/Blue
+  '#64748b', // Slate
   '#f59e0b', // Amber
-  '#ef4444', // Red
   '#ec4899', // Pink
 ];
 
@@ -23,7 +23,7 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ userDraft,
   const [displayName, setDisplayName] = useState(userDraft.displayName || '');
   const [username, setUsername] = useState(userDraft.username || '');
   const [bio, setBio] = useState(userDraft.bio || 'Connecting on PulseGrid.');
-  const [avatarColor, setAvatarColor] = useState(userDraft.avatarColor || '#7c3aed');
+  const [avatarColor, setAvatarColor] = useState(userDraft.avatarColor || '#0284c7');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -64,13 +64,13 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ userDraft,
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in">
-      <div className="w-full max-w-md bg-[#0c101c] border border-white/10 rounded-3xl shadow-2xl p-6 sm:p-7 flex flex-col gap-5">
+      <div className="w-full max-w-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-3xl shadow-2xl p-6 sm:p-7 flex flex-col gap-5">
         <div className="text-center flex flex-col items-center gap-1.5">
-          <div className="w-12 h-12 rounded-2xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-violet-400 mb-1">
-            <Sparkles className="w-6 h-6" />
+          <div className="water-bubble w-12 h-12 rounded-full flex items-center justify-center text-white mb-1 shadow-md">
+            <Sparkles className="w-6 h-6 text-sky-200" />
           </div>
-          <h2 className="text-lg font-bold text-white tracking-tight">Set Up Your PulseGrid Profile</h2>
-          <p className="text-xs text-slate-400">
+          <h2 className="text-lg font-bold text-[var(--text-primary)] tracking-tight">Set Up Your PulseGrid Profile</h2>
+          <p className="text-xs text-[var(--text-muted)]">
             This profile is permanently stored in your cloud account across all devices.
           </p>
         </div>
@@ -97,8 +97,8 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ userDraft,
                   key={color}
                   type="button"
                   onClick={() => setAvatarColor(color)}
-                  className={`w-6 h-6 rounded-full transition-all ${
-                    avatarColor === color ? 'scale-125 ring-2 ring-white' : 'opacity-80 hover:opacity-100'
+                  className={`w-6 h-6 rounded-full transition-all cursor-pointer ${
+                    avatarColor === color ? 'scale-125 ring-2 ring-sky-400' : 'opacity-80 hover:opacity-100'
                   }`}
                   style={{ backgroundColor: color }}
                   aria-label={`Select color ${color}`}
@@ -109,28 +109,28 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ userDraft,
 
           {/* Display Name */}
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-slate-300">Display Name</label>
+            <label className="text-xs font-semibold text-[var(--text-secondary)]">Display Name</label>
             <input
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="Your Name"
-              className="w-full bg-[#080b14] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-hidden focus:border-violet-500 transition-colors"
+              className="w-full bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:[var(--text-muted)] focus:outline-hidden focus:border-sky-500 transition-colors"
               required
             />
           </div>
 
           {/* Username */}
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-slate-300">Username (@handle)</label>
+            <label className="text-xs font-semibold text-[var(--text-secondary)]">Username (@handle)</label>
             <div className="relative">
-              <span className="absolute left-3.5 top-2.5 text-sm text-slate-500">@</span>
+              <span className="absolute left-3.5 top-2.5 text-sm text-[var(--text-muted)]">@</span>
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value.replace(/[^a-zA-Z0-9_]/g, ''))}
                 placeholder="username"
-                className="w-full bg-[#080b14] border border-white/10 rounded-xl pl-8 pr-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-hidden focus:border-violet-500 transition-colors"
+                className="w-full bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl pl-8 pr-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:[var(--text-muted)] focus:outline-hidden focus:border-sky-500 transition-colors"
                 required
               />
             </div>
@@ -138,20 +138,20 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ userDraft,
 
           {/* Bio */}
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-slate-300">Bio</label>
+            <label className="text-xs font-semibold text-[var(--text-secondary)]">Bio</label>
             <textarea
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="Tell friends what you do or love..."
               rows={2}
-              className="w-full bg-[#080b14] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-hidden focus:border-violet-500 transition-colors resize-none"
+              className="w-full bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl px-3.5 py-2 text-xs text-[var(--text-primary)] placeholder:[var(--text-muted)] focus:outline-hidden focus:border-sky-500 transition-colors resize-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-violet-600/30 flex items-center justify-center gap-2 disabled:opacity-50 transition-all cursor-pointer"
+            className="w-full mt-2 py-3.5 rounded-2xl water-btn-primary text-white font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50 transition-all cursor-pointer shadow-lg"
           >
             <span>{saving ? 'Saving to Cloud...' : 'Complete Profile & Enter'}</span>
             <ArrowRight className="w-4 h-4" />

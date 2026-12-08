@@ -61,9 +61,9 @@ export const ChannelSidebar: React.FC = () => {
       case 'announcement':
         return <Megaphone className="w-4 h-4 text-amber-400 shrink-0" />;
       case 'voice':
-        return <Volume2 className="w-4 h-4 text-emerald-400 shrink-0" />;
+        return <Volume2 className="w-4 h-4 text-sky-400 shrink-0" />;
       case 'video':
-        return <Video className="w-4 h-4 text-indigo-400 shrink-0" />;
+        return <Video className="w-4 h-4 text-sky-400 shrink-0" />;
       case 'forum':
         return <MessagesSquare className="w-4 h-4 text-cyan-400 shrink-0" />;
       case 'media':
@@ -78,19 +78,19 @@ export const ChannelSidebar: React.FC = () => {
 
   return (
     <aside
-      className="w-60 h-screen bg-[#0d121c] border-r border-white/5 flex flex-col shrink-0 select-none z-20"
+      className="w-60 h-screen bg-[var(--bg-sidebar)] border-r border-[var(--border-subtle)] flex flex-col shrink-0 select-none z-20 transition-colors"
       aria-label="Channel Sidebar"
     >
       {/* Community Header with Dropdown */}
-      <div className="relative border-b border-white/5">
+      <div className="relative border-b border-[var(--border-subtle)]">
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="w-full h-12 px-4 flex items-center justify-between font-bold text-sm text-white hover:bg-white/5 transition-colors tracking-tight text-left"
+          className="w-full h-12 px-4 flex items-center justify-between font-bold text-sm text-[var(--text-primary)] hover:bg-white/5 transition-colors tracking-tight text-left cursor-pointer"
           aria-expanded={menuOpen}
         >
           <span className="truncate">{currentCommunity.name}</span>
           <ChevronDown
-            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+            className={`w-4 h-4 text-[var(--text-muted)] transition-transform duration-200 ${
               menuOpen ? 'rotate-180' : ''
             }`}
           />
@@ -98,13 +98,13 @@ export const ChannelSidebar: React.FC = () => {
 
         {/* Community Dropdown Menu */}
         {menuOpen && (
-          <div className="absolute top-13 left-2 right-2 bg-slate-900 border border-white/10 rounded-xl shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 backdrop-blur-xl flex flex-col gap-0.5">
+          <div className="absolute top-13 left-2 right-2 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 backdrop-blur-xl flex flex-col gap-0.5">
             <button
               onClick={() => {
                 setIsInviteModalOpen(true);
                 setMenuOpen(false);
               }}
-              className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium text-indigo-300 hover:bg-indigo-600 hover:text-white rounded-lg transition-colors"
+              className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium text-[var(--accent-water)] hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
             >
               <span>Invite People</span>
               <UserPlus className="w-4 h-4" />
@@ -116,7 +116,7 @@ export const ChannelSidebar: React.FC = () => {
                   setIsServerSettingsOpen(true);
                   setMenuOpen(false);
                 }}
-                className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium text-slate-300 hover:bg-white/10 hover:text-white rounded-lg transition-colors"
+                className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
                 <span>Server Settings</span>
                 <Settings className="w-4 h-4" />
@@ -130,21 +130,21 @@ export const ChannelSidebar: React.FC = () => {
                   setIsCreateChannelOpen(true);
                   setMenuOpen(false);
                 }}
-                className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium text-slate-300 hover:bg-white/10 hover:text-white rounded-lg transition-colors"
+                className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
               >
                 <span>Create Channel</span>
                 <Plus className="w-4 h-4" />
               </button>
             )}
 
-            <div className="h-[1px] bg-white/10 my-1" />
+            <div className="h-[1px] bg-[var(--border-subtle)] my-1" />
 
             <button
               onClick={() => {
                 leaveCommunity(currentCommunity.id);
                 setMenuOpen(false);
               }}
-              className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium text-rose-400 hover:bg-rose-600 hover:text-white rounded-lg transition-colors"
+              className="flex items-center justify-between w-full px-3 py-2 text-xs font-medium text-rose-400 hover:bg-rose-600 hover:text-white rounded-lg transition-colors cursor-pointer"
             >
               <span>Leave Server</span>
               <LogOut className="w-4 h-4" />
@@ -207,10 +207,10 @@ export const ChannelSidebar: React.FC = () => {
                           setCurrentChannelId(channel.id);
                           setMobileSidebarOpen(false);
                         }}
-                        className={`group flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                        className={`group flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                           isActive
-                            ? 'bg-slate-800 text-white shadow-sm'
-                            : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
+                            ? 'bg-white/10 text-[var(--text-primary)] font-semibold shadow-sm'
+                            : 'text-[var(--text-muted)] hover:bg-white/5 hover:text-[var(--text-primary)]'
                         }`}
                       >
                         <div className="flex items-center gap-2 min-w-0">
@@ -219,7 +219,7 @@ export const ChannelSidebar: React.FC = () => {
                         </div>
 
                         {channel.pinnedMessageIds && channel.pinnedMessageIds.length > 0 && (
-                          <span className="text-[10px] text-slate-400 opacity-60 group-hover:opacity-100">
+                          <span className="text-[10px] text-[var(--text-muted)] opacity-60 group-hover:opacity-100">
                             📌
                           </span>
                         )}
@@ -231,17 +231,17 @@ export const ChannelSidebar: React.FC = () => {
                           {voiceParticipants.map((p) => (
                             <div
                               key={p.userId}
-                              className="flex items-center gap-2 py-0.5 text-xs text-slate-300"
+                              className="flex items-center gap-2 py-0.5 text-xs text-[var(--text-muted)]"
                             >
                               <div className="relative">
                                 <Avatar
                                   name={p.userName}
                                   color={p.userColor}
                                   size="xs"
-                                  className={p.isSpeaking ? 'ring-2 ring-emerald-400' : ''}
+                                  className={p.isSpeaking ? 'ring-2 ring-[var(--accent-water)]' : ''}
                                 />
                               </div>
-                              <span className="truncate flex-1 text-[11px] font-normal">{p.userName}</span>
+                              <span className="truncate flex-1 text-[11px] font-normal text-[var(--text-primary)]">{p.userName}</span>
                               {p.isMuted && <MicOff className="w-3 h-3 text-rose-400 shrink-0" />}
                             </div>
                           ))}
@@ -257,19 +257,20 @@ export const ChannelSidebar: React.FC = () => {
 
       {/* Active Voice Room Status Bar (if in Voice) */}
       {activeVoiceChannelId && (
-        <div className="px-3 py-2.5 bg-emerald-950/40 border-t border-emerald-500/20 flex items-center justify-between">
+        <div className="px-3 py-2.5 bg-sky-950/30 border-t border-sky-500/20 flex items-center justify-between">
           <div className="flex items-center gap-2 min-w-0">
-            <Radio className="w-4 h-4 text-emerald-400 animate-pulse shrink-0" />
+            <Radio className="w-4 h-4 text-sky-400 animate-pulse shrink-0" />
             <div className="min-w-0">
-              <div className="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">
-                Voice Connected
+              <div className="text-[11px] font-bold text-sky-300 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="water-dot" />
+                <span>Voice Connected</span>
               </div>
-              <div className="text-[10px] text-emerald-400/80 truncate">Low Latency · 48kHz</div>
+              <div className="text-[10px] text-sky-400/80 truncate">Low Latency · 48kHz</div>
             </div>
           </div>
           <button
             onClick={leaveVoiceChannel}
-            className="p-1.5 rounded-lg bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white transition-colors"
+            className="p-1.5 rounded-lg bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer"
             title="Disconnect Voice"
             aria-label="Disconnect Voice"
           >
@@ -279,10 +280,10 @@ export const ChannelSidebar: React.FC = () => {
       )}
 
       {/* User Status Bar at Bottom */}
-      <div className="h-14 px-3 bg-[#0a0e17] border-t border-white/5 flex items-center justify-between shrink-0">
+      <div className="h-14 px-3 bg-[var(--bg-app)] border-t border-[var(--border-subtle)] flex items-center justify-between shrink-0">
         <button
           onClick={() => setIsSettingsOpen(true)}
-          className="flex items-center gap-2.5 min-w-0 hover:bg-white/5 p-1 rounded-lg transition-colors flex-1 text-left"
+          className="flex items-center gap-2.5 min-w-0 hover:bg-white/5 p-1 rounded-lg transition-colors flex-1 text-left cursor-pointer"
           title="Open User Settings"
           aria-label="Open User Settings"
         >
@@ -293,18 +294,18 @@ export const ChannelSidebar: React.FC = () => {
             size="sm"
           />
           <div className="min-w-0 flex-1">
-            <div className="text-xs font-semibold text-white truncate">{currentUser.displayName}</div>
-            <div className="text-[10px] text-slate-400 truncate">
+            <div className="text-xs font-semibold text-[var(--text-primary)] truncate">{currentUser.displayName}</div>
+            <div className="text-[10px] text-[var(--text-muted)] truncate">
               {currentUser.customStatus || `@${currentUser.username}`}
             </div>
           </div>
         </button>
 
-        <div className="flex items-center gap-0.5 text-slate-400">
+        <div className="flex items-center gap-0.5 text-[var(--text-muted)]">
           <button
             onClick={toggleMute}
-            className={`p-1.5 rounded-md hover:bg-white/10 transition-colors ${
-              isMuted ? 'text-rose-400 bg-rose-500/10' : 'hover:text-white'
+            className={`p-1.5 rounded-md hover:bg-white/10 transition-colors cursor-pointer ${
+              isMuted ? 'text-rose-400 bg-rose-500/10' : 'hover:text-[var(--text-primary)]'
             }`}
             title={isMuted ? 'Unmute Microphone' : 'Mute Microphone'}
             aria-label={isMuted ? 'Unmute' : 'Mute'}
@@ -314,8 +315,8 @@ export const ChannelSidebar: React.FC = () => {
 
           <button
             onClick={toggleDeafen}
-            className={`p-1.5 rounded-md hover:bg-white/10 transition-colors ${
-              isDeafened ? 'text-rose-400 bg-rose-500/10' : 'hover:text-white'
+            className={`p-1.5 rounded-md hover:bg-white/10 transition-colors cursor-pointer ${
+              isDeafened ? 'text-rose-400 bg-rose-500/10' : 'hover:text-[var(--text-primary)]'
             }`}
             title={isDeafened ? 'Undeafen' : 'Deafen'}
             aria-label={isDeafened ? 'Undeafen' : 'Deafen'}
@@ -325,7 +326,7 @@ export const ChannelSidebar: React.FC = () => {
 
           <button
             onClick={() => setIsSettingsOpen(true)}
-            className="p-1.5 rounded-md hover:bg-white/10 hover:text-white transition-colors"
+            className="p-1.5 rounded-md hover:bg-white/10 hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             title="User Settings"
             aria-label="User Settings"
           >

@@ -164,6 +164,15 @@ export function formatTimeAgo(timestamp: number, now: number = Date.now()): stri
 }
 
 /**
+ * Formats timestamp into human-readable time (e.g. '12:45 PM')
+ */
+export function formatMessageTime(timestamp: number): string {
+  if (!timestamp) return '';
+  const date = new Date(timestamp);
+  return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+
+/**
  * Safe markdown parser that escapes raw HTML tags to prevent XSS attacks
  * and converts standard markdown elements (*italic*, **bold**, `code`, ```block```, [link](url)).
  */
@@ -182,7 +191,7 @@ export function sanitizeAndParseMarkdown(text: string): string {
   sanitized = sanitized.replace(
     /```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g,
     (_match, _lang, code) =>
-      `<pre class="bg-black/40 border border-white/10 rounded-lg p-3 my-2 text-xs font-mono text-emerald-400 overflow-x-auto"><code>${code.trim()}</code></pre>`
+      `<pre class="bg-black/40 border border-white/10 rounded-lg p-3 my-2 text-xs font-mono text-sky-300 overflow-x-auto"><code>${code.trim()}</code></pre>`
   );
 
   // 3. Inline code `code`
@@ -203,7 +212,7 @@ export function sanitizeAndParseMarkdown(text: string): string {
   // 7. Safe Links [text](url) - strictly disallow javascript: and data:
   sanitized = sanitized.replace(
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 underline underline-offset-2">$1</a>'
+    '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline underline-offset-2">$1</a>'
   );
 
   return sanitized;

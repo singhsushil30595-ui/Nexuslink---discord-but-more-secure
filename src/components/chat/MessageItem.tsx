@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext.tsx';
 import { Message, MessageReply } from '../../types/index.ts';
 import { Avatar } from '../common/Avatar.tsx';
 import { EmojiPicker } from '../common/EmojiPicker.tsx';
-import { formatTimeAgo, sanitizeAndParseMarkdown } from '../../utils/pureLogic.ts';
+import { formatTimeAgo, formatMessageTime, sanitizeAndParseMarkdown } from '../../utils/pureLogic.ts';
 import {
   Smile,
   Reply,
@@ -14,17 +14,24 @@ import {
   Download,
   CornerDownRight,
   Check,
+  CheckCheck,
   X,
+  Plus,
+  Users,
 } from 'lucide-react';
 
 interface MessageItemProps {
   message: Message;
   onReply: (reply: MessageReply) => void;
+  onOpenReactionsModal?: (message: Message) => void;
 }
 
-export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) => {
+const QUICK_REACTION_EMOJIS = ['👍', '❤️', '🔥', '😂', '🎉', '🚀'];
+
+export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply, onOpenReactionsModal }) => {
   const {
     currentUser,
+    allUsers,
     deleteMessage,
     editMessage,
     addReaction,
@@ -61,6 +68,20 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
 
   const reactionEntries = Object.entries(message.reactions || {});
 
+  const [showInlinePicker, setShowInlinePicker] = useState(false);
+
+  const getReactionTooltip = (group: { emoji: string; userIds: string[] }) => {
+    const names = group.userIds.map((uid) => {
+      if (uid === currentUser.id) return 'You';
+      const u = allUsers.find((user) => user.id === uid);
+      return u?.displayName || 'User';
+    });
+    if (names.length <= 3) {
+      return names.join(', ');
+    }
+    return `${names.slice(0, 3).join(', ')} and ${names.length - 3} more`;
+  };
+
   return (
     <div
       id={`message-${message.id}`}
@@ -86,9 +107,9 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
       <div className="flex-1 min-w-0">
         {/* Reply Preview Bar */}
         {message.replyTo && (
-          <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-1.5 opacity-80 hover:opacity-100 transition-opacity">
-            <CornerDownRight className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-            <span className="font-semibold text-slate-300">@{message.replyTo.authorName}</span>
+          <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] mb-1.5 opacity-80 hover:opacity-100 transition-opacity">
+            <CornerDownRight className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+            <span className="font-semibold text-[var(--text-primary)]">@{message.replyTo.authorName}</span>
             <span className="truncate italic max-w-sm">"{message.replyTo.contentSnippet}"</span>
           </div>
         )}
@@ -97,18 +118,27 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setProfileModalUserId(message.authorId)}
-            style={{ color: message.authorColor || '#ffffff' }}
+            style={{ color: message.authorColor || 'var(--text-primary)' }}
             className="text-xs font-bold hover:underline tracking-tight"
           >
             {message.authorName}
           </button>
 
-          <span className="text-[11px] text-slate-400 font-mono">
-            {formatTimeAgo(message.createdAt, Date.now())}
+          <span className="text-[11px] text-[var(--text-muted)] font-mono" title={formatTimeAgo(message.createdAt, Date.now())}>
+            {formatMessageTime(message.createdAt)}
           </span>
 
+          {isAuthor && (
+            <span
+              className="text-sky-400 inline-flex items-center"
+              title={message.readBy && message.readBy.length > 0 ? 'Read by others' : 'Sent'}
+            >
+              <CheckCheck className="w-3.5 h-3.5 opacity-80" />
+            </span>
+          )}
+
           {message.isEdited && (
-            <span className="text-[10px] text-slate-400 italic">(edited)</span>
+            <span className="text-[10px] text-[var(--text-muted)] italic">(edited)</span>
           )}
 
           {message.isPinned && (
@@ -125,24 +155,24 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
               value={editContent}
               onChange={(e) => setEditContent(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="w-full bg-slate-900 border border-indigo-500/50 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full bg-[var(--bg-canvas)] border border-sky-500/40 rounded-xl p-2.5 text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-sky-500"
               rows={2}
               autoFocus
             />
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-slate-400 text-[11px]">
-                escape to <button onClick={() => setIsEditing(false)} className="text-indigo-400 hover:underline">cancel</button> · enter to <button onClick={handleSaveEdit} className="text-indigo-400 hover:underline">save</button>
+              <span className="text-[var(--text-muted)] text-[11px]">
+                escape to <button onClick={() => setIsEditing(false)} className="text-sky-400 hover:underline">cancel</button> · enter to <button onClick={handleSaveEdit} className="text-sky-400 hover:underline">save</button>
               </span>
               <div className="ml-auto flex items-center gap-1.5">
                 <button
                   onClick={() => setIsEditing(false)}
-                  className="px-2 py-1 rounded text-slate-400 hover:text-white"
+                  className="px-2 py-1 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={handleSaveEdit}
-                  className="px-3 py-1 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-500 flex items-center gap-1"
+                  className="px-3 py-1 rounded-lg water-btn-primary text-white font-medium flex items-center gap-1"
                 >
                   <Check className="w-3.5 h-3.5" /> Save
                 </button>
@@ -151,7 +181,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
           </div>
         ) : (
           <div
-            className="text-xs text-slate-200 mt-1 leading-relaxed break-words font-sans space-y-1"
+            className="text-xs text-[var(--text-primary)] mt-1 leading-relaxed break-words font-sans space-y-1"
             dangerouslySetInnerHTML={{
               __html: sanitizeAndParseMarkdown(message.content),
             }}
@@ -216,19 +246,19 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
               return (
                 <div
                   key={att.id}
-                  className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900 border border-white/10 hover:border-indigo-500/30 transition-colors max-w-xs shadow-md"
+                  className="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-sky-500/40 transition-colors max-w-xs shadow-md"
                 >
-                  <FileText className="w-7 h-7 text-indigo-400 shrink-0" />
+                  <FileText className="w-7 h-7 text-sky-400 shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-medium text-white truncate">{att.name}</div>
-                    <div className="text-[10px] text-slate-400 font-mono">
+                    <div className="text-xs font-medium text-[var(--text-primary)] truncate">{att.name}</div>
+                    <div className="text-[10px] text-[var(--text-muted)] font-mono">
                       {(att.size / 1024).toFixed(1)} KB
                     </div>
                   </div>
                   <a
                     href={att.url}
                     download={att.name}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+                    className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors shrink-0"
                     title="Download file"
                   >
                     <Download className="w-4 h-4" />
@@ -239,44 +269,103 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
           </div>
         )}
 
-        {/* Reaction Counters */}
-        {reactionEntries.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 mt-2">
-            {reactionEntries.map(([emoji, group]) => {
-              const hasReacted = group.userIds.includes(currentUser.id);
-              return (
-                <button
-                  key={emoji}
-                  onClick={() => addReaction(message.id, emoji)}
-                  className={`flex items-center gap-1 px-2 py-0.5 rounded-lg border text-xs transition-colors ${
-                    hasReacted
-                      ? 'bg-indigo-600/20 border-indigo-500/50 text-indigo-300'
-                      : 'bg-slate-900 border-white/10 text-slate-300 hover:bg-white/10'
-                  }`}
-                  title={`${group.userIds.length} reaction(s)`}
-                >
-                  <span className="text-sm select-none">{emoji}</span>
-                  <span className="text-[11px] font-semibold font-mono">{group.userIds.length}</span>
-                </button>
-              );
-            })}
+        {/* Reaction Counters & Inline Reaction Controls */}
+        <div className="flex flex-wrap items-center gap-1.5 mt-2 relative">
+          {reactionEntries.map(([emoji, group]) => {
+            const hasReacted = group.userIds.includes(currentUser.id);
+            const tooltip = getReactionTooltip(group);
+            return (
+              <button
+                key={emoji}
+                onClick={() => addReaction(message.id, emoji)}
+                className={`group/react relative flex items-center gap-1 px-2.5 py-1 rounded-xl border text-xs transition-all cursor-pointer ${
+                  hasReacted
+                    ? 'bg-sky-500/20 border-sky-400/60 text-sky-300 shadow-sm shadow-sky-500/20 ring-1 ring-sky-400/40'
+                    : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-white/5 hover:border-sky-400/40'
+                }`}
+                title={`${tooltip} (${group.userIds.length})`}
+                aria-label={`Reaction ${emoji} by ${tooltip}`}
+              >
+                <span className="text-sm select-none leading-none">{emoji}</span>
+                <span className="text-[11px] font-semibold font-mono">{group.userIds.length}</span>
+              </button>
+            );
+          })}
+
+          {/* Inline Add Reaction Button */}
+          <div className="relative">
+            <button
+              onClick={() => setShowInlinePicker(!showInlinePicker)}
+              className="flex items-center gap-1 px-2 py-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-sky-400/50 hover:bg-white/5 transition-all text-xs cursor-pointer"
+              title="Add a reaction"
+              aria-label="Add reaction"
+            >
+              <Smile className="w-3.5 h-3.5 text-sky-400" />
+              <Plus className="w-2.5 h-2.5 -ml-0.5" />
+            </button>
+
+            {showInlinePicker && (
+              <div className="absolute left-0 top-8 z-50 animate-in fade-in zoom-in-95">
+                <EmojiPicker
+                  onSelect={(emoji) => {
+                    addReaction(message.id, emoji);
+                    setShowInlinePicker(false);
+                  }}
+                  onClose={() => setShowInlinePicker(false)}
+                />
+              </div>
+            )}
           </div>
-        )}
+
+          {/* View Detailed Reactions Button */}
+          {reactionEntries.length > 0 && onOpenReactionsModal && (
+            <button
+              onClick={() => onOpenReactionsModal(message)}
+              className="flex items-center gap-1 px-2 py-1 rounded-xl text-[10px] text-[var(--text-muted)] hover:text-sky-400 hover:bg-sky-500/10 transition-colors cursor-pointer"
+              title="View all reactions and who reacted"
+              aria-label="View reactions"
+            >
+              <Users className="w-3 h-3" />
+              <span className="font-semibold">View</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Floating Action Bar on Hover */}
-      <div className="absolute right-4 -top-3.5 hidden group-hover:flex items-center bg-slate-900 border border-white/10 rounded-xl shadow-xl px-1 py-0.5 gap-0.5 z-10 backdrop-blur-md animate-in fade-in zoom-in-95">
+      <div className="absolute right-4 -top-3.5 hidden group-hover:flex items-center bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl shadow-xl px-1.5 py-0.5 gap-1 z-10 backdrop-blur-md animate-in fade-in zoom-in-95">
+        {/* Quick Emojis Dock */}
+        <div className="flex items-center gap-0.5 pr-1 border-r border-[var(--border-subtle)]">
+          {QUICK_REACTION_EMOJIS.slice(0, 4).map((emoji) => {
+            const hasReacted = message.reactions[emoji]?.userIds.includes(currentUser.id);
+            return (
+              <button
+                key={emoji}
+                onClick={() => addReaction(message.id, emoji)}
+                className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs hover:scale-125 transition-transform cursor-pointer ${
+                  hasReacted ? 'bg-sky-500/20 ring-1 ring-sky-400/40' : 'hover:bg-white/10'
+                }`}
+                title={`React with ${emoji}`}
+                aria-label={`React ${emoji}`}
+              >
+                <span className="select-none leading-none">{emoji}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Full Emoji Picker Trigger */}
         <div className="relative">
           <button
             onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-            title="Add Reaction"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-sky-400 hover:bg-white/10 transition-colors cursor-pointer"
+            title="Add Reaction (All Emojis)"
             aria-label="Add Reaction"
           >
             <Smile className="w-3.5 h-3.5" />
           </button>
           {showEmojiPicker && (
-            <div className="absolute right-0 top-8 z-50">
+            <div className="absolute right-0 top-8 z-50 animate-in fade-in zoom-in-95">
               <EmojiPicker
                 onSelect={(emoji) => {
                   addReaction(message.id, emoji);
@@ -288,6 +377,18 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
           )}
         </div>
 
+        {/* View Reactions Trigger */}
+        {reactionEntries.length > 0 && onOpenReactionsModal && (
+          <button
+            onClick={() => onOpenReactionsModal(message)}
+            className="p-1.5 rounded-lg text-slate-400 hover:text-sky-400 hover:bg-white/10 transition-colors cursor-pointer"
+            title="View reaction details"
+            aria-label="View reaction details"
+          >
+            <Users className="w-3.5 h-3.5" />
+          </button>
+        )}
+
         <button
           onClick={() =>
             onReply({
@@ -297,7 +398,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
               contentSnippet: message.content.slice(0, 60),
             })
           }
-          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           title="Reply to message"
           aria-label="Reply"
         >
@@ -306,7 +407,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
 
         <button
           onClick={() => togglePinMessage(message.id)}
-          className={`p-1.5 rounded-lg transition-colors ${
+          className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
             message.isPinned ? 'text-amber-400 hover:bg-amber-400/10' : 'text-slate-400 hover:text-white hover:bg-white/10'
           }`}
           title={message.isPinned ? 'Unpin message' : 'Pin message'}
@@ -318,7 +419,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
         {canEdit && (
           <button
             onClick={() => setIsEditing(true)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             title="Edit message"
             aria-label="Edit"
           >
@@ -329,7 +430,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message, onReply }) =>
         {canDelete && (
           <button
             onClick={() => deleteMessage(message.id)}
-            className="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors"
+            className="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors cursor-pointer"
             title="Delete message"
             aria-label="Delete"
           >

@@ -9,6 +9,7 @@ import {
 import { auth } from './firebase.ts';
 import { firestoreService } from './firestoreService.ts';
 import { normalizePhoneNumber } from '../utils/phoneUtils.ts';
+import { syncUserToCloudSql } from './sqlSyncService.ts';
 import type { User } from '../types/index.ts';
 
 const SESSION_STORAGE_KEY = 'pulsegrid_session_uid_v2';
@@ -62,9 +63,12 @@ export const authService = {
   },
 
   /**
-   * Dispatch OTP to user via genuine 6-digit random generator and notification
+   * Dispatch OTP to user via dynamic 6-digit random generator and notification
    */
-  async requestPhoneOtp(rawPhone: string, defaultCountryCode = '91'): Promise<{ success: boolean; formattedPhone: string; error?: string }> {
+  async requestPhoneOtp(
+    rawPhone: string,
+    defaultCountryCode = '91'
+  ): Promise<{ success: boolean; formattedPhone: string; code?: string; error?: string }> {
     const normalized = normalizePhoneNumber(rawPhone, defaultCountryCode);
     if (!normalized.isValid || !normalized.e164) {
       return { success: false, formattedPhone: rawPhone, error: 'Please enter a valid mobile number with country code.' };
@@ -92,7 +96,17 @@ export const authService = {
     });
 
     console.info(`[PulseGrid SMS Gateway] OTP sent to ${normalized.e164}: ${code}`);
-    return { success: true, formattedPhone: normalized.e164 };
+    return { success: true, formattedPhone: normalized.e164, code };
+  },
+
+  /**
+   * Get currently active OTP challenge (if valid)
+   */
+  getActiveOtpChallenge(): ActiveOtpChallenge | null {
+    if (currentOtpChallenge && Date.now() < currentOtpChallenge.expiresAt) {
+      return currentOtpChallenge;
+    }
+    return null;
   },
 
   /**
@@ -142,6 +156,7 @@ export const authService = {
     if (existingUser) {
       // Existing cloud account found! Restore session
       setSessionUid(userId);
+      syncUserToCloudSql(existingUser).catch(() => {});
       return { success: true, user: existingUser, isNewUser: false };
     }
 
@@ -153,6 +168,7 @@ export const authService = {
 
     if (userByPhone) {
       setSessionUid(userByPhone.id);
+      syncUserToCloudSql(userByPhone).catch(() => {});
       return { success: true, user: userByPhone, isNewUser: false };
     }
 
@@ -211,6 +227,9 @@ export const authService = {
       await firestoreService.saveUserProfile(newUser);
       setSessionUid(uid);
 
+      // Background synchronization to Cloud SQL
+      syncUserToCloudSql(newUser).catch(() => {});
+
       return { success: true, user: newUser };
     } catch (error: any) {
       const msg = error?.message || 'Registration failed';
@@ -251,6 +270,10 @@ export const authService = {
       }
 
       setSessionUid(uid);
+
+      // Background synchronization to Cloud SQL
+      syncUserToCloudSql(user).catch(() => {});
+
       return { success: true, user };
     } catch (error: any) {
       const msg = error?.message || 'Login failed';
@@ -279,6 +302,7 @@ export const authService = {
   async completeProfileRegistration(user: User): Promise<User> {
     await firestoreService.saveUserProfile(user);
     setSessionUid(user.id);
+    syncUserToCloudSql(user).catch(() => {});
     return user;
   },
 

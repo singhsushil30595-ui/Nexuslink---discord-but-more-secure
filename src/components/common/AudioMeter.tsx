@@ -21,7 +21,7 @@ export const AudioMeter: React.FC<AudioMeterProps> = ({ className = '', bars = 2
     <div className={`flex items-center gap-1 h-3 ${className}`} title={`Audio level: ${Math.round(level * 100)}%`}>
       {Array.from({ length: bars }).map((_, i) => {
         const isActive = i <= activeBars;
-        let barColor = 'bg-emerald-500';
+        let barColor = 'bg-sky-400';
         if (i > bars * 0.75) {
           barColor = 'bg-rose-500';
         } else if (i > bars * 0.5) {

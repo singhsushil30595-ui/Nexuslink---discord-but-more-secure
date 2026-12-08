@@ -31,37 +31,37 @@ export const OtpNotificationBanner: React.FC<{ onAutofill?: (code: string) => vo
   };
 
   return (
-    <div className="fixed top-4 inset-x-4 max-w-md mx-auto z-50 animate-in slide-in-from-top-4 duration-300">
-      <div className="bg-[#121829] border border-violet-500/40 rounded-2xl p-4 shadow-2xl shadow-violet-950/50 backdrop-blur-xl flex items-center justify-between gap-3">
+    <div className="fixed top-4 inset-x-4 max-w-md mx-auto z-[100] animate-in slide-in-from-top-4 duration-300">
+      <div className="bg-[var(--bg-surface)] border border-sky-400/40 rounded-2xl p-4 shadow-2xl backdrop-blur-xl flex items-center justify-between gap-3 ring-1 ring-sky-400/20">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-violet-400 shrink-0">
-            <Smartphone className="w-5 h-5 animate-pulse" />
+          <div className="water-bubble w-11 h-11 rounded-full flex items-center justify-center text-white shrink-0 shadow-md">
+            <Smartphone className="w-5 h-5 text-sky-200" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold tracking-wider uppercase text-violet-400">
+              <span className="text-[11px] font-bold tracking-wider uppercase text-sky-400">
                 PulseGrid SMS Verification
               </span>
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="water-dot w-2 h-2" />
             </div>
-            <div className="text-sm font-semibold text-white mt-0.5">
-              Code: <span className="font-mono text-base font-extrabold text-violet-300 tracking-widest">{activeOtp.code}</span>
+            <div className="text-sm font-semibold text-[var(--text-primary)] mt-0.5">
+              Code: <span className="font-mono text-base font-extrabold text-sky-400 tracking-widest">{activeOtp.code}</span>
             </div>
-            <p className="text-[11px] text-slate-400">Sent to {activeOtp.phone} (Valid for 2 min)</p>
+            <p className="text-[11px] text-[var(--text-muted)]">Instant code for {activeOtp.phone} (Valid for 2 min)</p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             onClick={handleCopy}
-            className="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1 shadow-md transition-all"
+            className="water-btn-primary px-3 py-1.5 rounded-xl text-white text-xs font-semibold flex items-center gap-1 shadow-md transition-all cursor-pointer"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Filled' : 'Autofill'}</span>
           </button>
           <button
             onClick={() => setActiveOtp(null)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Dismiss"
           >
             <X className="w-4 h-4" />

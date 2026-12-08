@@ -191,7 +191,7 @@ test('sanitizeAndParseMarkdown: escapes HTML and transforms markdown formatting'
   assert.ok(parsed.includes('<strong class="font-semibold text-white">bold</strong>'));
   assert.ok(parsed.includes('<em class="italic">italic</em>'));
   assert.ok(parsed.includes('<code class="bg-black/30 text-amber-300 font-mono text-xs px-1.5 py-0.5 rounded border border-white/10">code</code>'));
-  assert.ok(parsed.includes('<a href="https://example.com" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 underline underline-offset-2">site</a>'));
+  assert.ok(parsed.includes('<a href="https://example.com" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline underline-offset-2">site</a>'));
 });
 
 test('formatTimeAgo: accurately calculates relative time', () => {
@@ -421,3 +421,27 @@ test('Community Global Search: filter channels, members, and messages accurately
   assert.equal(matchedMessages.length, 1);
   assert.equal(matchedMessages[0].id, 'm1');
 });
+
+test('Message Reaction System: supports multiple emoji reactions across different members', () => {
+  let reactions: Record<string, { emoji: string; userIds: string[] }> = {};
+
+  // Priya reacts with ❤️
+  reactions = toggleReaction(reactions, '❤️', 'u1');
+  assert.equal(reactions['❤️'].userIds.length, 1);
+  assert.ok(reactions['❤️'].userIds.includes('u1'));
+
+  // Alex also reacts with ❤️
+  reactions = toggleReaction(reactions, '❤️', 'u2');
+  assert.equal(reactions['❤️'].userIds.length, 2);
+
+  // Priya reacts with 🔥
+  reactions = toggleReaction(reactions, '🔥', 'u1');
+  assert.equal(Object.keys(reactions).length, 2);
+  assert.equal(reactions['🔥'].userIds.length, 1);
+
+  // Priya unreacts to ❤️
+  reactions = toggleReaction(reactions, '❤️', 'u1');
+  assert.equal(reactions['❤️'].userIds.length, 1);
+  assert.deepEqual(reactions['❤️'].userIds, ['u2']);
+});
+

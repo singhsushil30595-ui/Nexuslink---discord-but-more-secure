@@ -264,9 +264,9 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
       case 'announcement':
         return <Megaphone className="w-4 h-4 text-amber-400 shrink-0" />;
       case 'voice':
-        return <Volume2 className="w-4 h-4 text-emerald-400 shrink-0" />;
+        return <Volume2 className="w-4 h-4 text-sky-400 shrink-0" />;
       case 'video':
-        return <Video className="w-4 h-4 text-indigo-400 shrink-0" />;
+        return <Video className="w-4 h-4 text-sky-400 shrink-0" />;
       case 'forum':
         return <MessagesSquare className="w-4 h-4 text-cyan-400 shrink-0" />;
       case 'media':
@@ -282,13 +282,13 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-[#0b0e17] border border-violet-500/30 rounded-2xl shadow-2xl shadow-violet-950/60 overflow-hidden flex flex-col max-h-[80vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh] animate-in zoom-in-95 duration-150 transition-colors"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
         {/* Search Header Bar */}
-        <div className="relative flex items-center px-4 py-3 border-b border-white/10 bg-[#0e1322]">
-          <Search className="w-5 h-5 text-violet-400 shrink-0 mr-3" />
+        <div className="relative flex items-center px-4 py-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <Search className="w-5 h-5 text-sky-400 shrink-0 mr-3" />
           <input
             ref={inputRef}
             type="text"
@@ -302,7 +302,7 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
                 ? `Search in ${currentCommunity.name} (channels, members, messages)...`
                 : 'Search channels, friends, or messages...'
             }
-            className="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder-[var(--text-subtle)] focus:outline-none"
           />
 
           {query && (
@@ -311,20 +311,20 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
                 setQuery('');
                 inputRef.current?.focus();
               }}
-              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 mr-1"
+              className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/10 mr-1 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           )}
 
-          <kbd className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-slate-400 bg-slate-800 border border-white/10 px-2 py-0.5 rounded-md">
+          <kbd className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-[var(--text-muted)] bg-[var(--bg-input)] border border-[var(--border-subtle)] px-2 py-0.5 rounded-md">
             ESC
           </kbd>
         </div>
 
         {/* Filter Chips Bar */}
-        <div className="flex items-center gap-1.5 px-4 py-2 border-b border-white/5 bg-[#090c14] overflow-x-auto custom-scrollbar text-xs">
-          <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider mr-1">Filter:</span>
+        <div className="flex items-center gap-1.5 px-4 py-2 border-b border-[var(--border-subtle)] bg-[var(--bg-app)] overflow-x-auto custom-scrollbar text-xs">
+          <span className="text-[11px] text-[var(--text-muted)] font-semibold uppercase tracking-wider mr-1">Filter:</span>
           {(['all', 'channels', 'members', 'messages'] as SearchCategory[]).map((cat) => {
             const isActive = activeCategory === cat;
             return (
@@ -334,10 +334,10 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
                   setActiveCategory(cat);
                   setSelectedIndex(0);
                 }}
-                className={`px-2.5 py-1 rounded-xl font-medium transition-all capitalize text-[11px] ${
+                className={`px-2.5 py-1 rounded-full font-medium transition-all capitalize text-[11px] cursor-pointer ${
                   isActive
-                    ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/30'
-                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                    ? 'water-pill text-[var(--text-primary)] font-bold'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/5'
                 }`}
               >
                 {cat === 'all'
@@ -362,9 +362,9 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
               <p className="text-sm font-semibold text-slate-300">
                 {query ? `No results found for "${query}"` : 'No items to display'}
               </p>
-              <p className="text-xs text-slate-500 max-w-sm">
-                Try searching with prefixes: <span className="text-violet-400 font-mono">#</span> for channels,{' '}
-                <span className="text-violet-400 font-mono">@</span> for members, or any keyword for message content.
+              <p className="text-xs text-[var(--text-muted)] max-w-sm">
+                Try searching with prefixes: <span className="text-sky-400 font-mono">#</span> for channels,{' '}
+                <span className="text-sky-400 font-mono">@</span> for members, or any keyword for message content.
               </p>
             </div>
           ) : (
@@ -372,10 +372,10 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
               {/* Category: Channels */}
               {(activeCategory === 'all' || activeCategory === 'channels') && matchedChannels.length > 0 && (
                 <div className="mb-2">
-                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                    <Hash className="w-3 h-3 text-violet-400" />
+                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
+                    <Hash className="w-3 h-3 text-sky-400" />
                     <span>Channels</span>
-                    <span className="text-slate-600">({matchedChannels.length})</span>
+                    <span className="text-[var(--text-subtle)]">({matchedChannels.length})</span>
                   </div>
                   {matchedChannels.map((item) => {
                     const globalIdx = flattenedResults.indexOf(item);
@@ -386,26 +386,26 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
                         data-active={isSelected}
                         onClick={() => handleSelectResult(item)}
                         onMouseEnter={() => setSelectedIndex(globalIdx)}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all ${
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-violet-600/20 border border-violet-500/40 text-white'
-                            : 'hover:bg-white/5 text-slate-300 border border-transparent'
+                            ? 'bg-sky-500/15 border border-sky-500/35 text-[var(--text-primary)]'
+                            : 'hover:bg-white/5 text-[var(--text-muted)] border border-transparent'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           {renderChannelIcon(item.item.type)}
                           <div className="min-w-0">
-                            <span className="text-xs font-semibold truncate block">{item.item.name}</span>
+                            <span className="text-xs font-semibold truncate block text-[var(--text-primary)]">{item.item.name}</span>
                             {item.item.topic && (
-                              <span className="text-[10px] text-slate-400 truncate block max-w-md">
+                              <span className="text-[10px] text-[var(--text-muted)] truncate block max-w-md">
                                 {item.item.topic}
                               </span>
                             )}
                           </div>
                         </div>
-                        <div className="flex items-center gap-1 text-[10px] text-slate-400 shrink-0 font-mono">
+                        <div className="flex items-center gap-1 text-[10px] text-[var(--text-muted)] shrink-0 font-mono">
                           <span className="capitalize">{item.item.type}</span>
-                          <ArrowRight className="w-3 h-3 text-slate-500" />
+                          <ArrowRight className="w-3 h-3 text-[var(--text-subtle)]" />
                         </div>
                       </button>
                     );
@@ -416,10 +416,10 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
               {/* Category: Members */}
               {(activeCategory === 'all' || activeCategory === 'members') && matchedMembers.length > 0 && (
                 <div className="mb-2">
-                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                    <UserIcon className="w-3 h-3 text-emerald-400" />
+                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
+                    <UserIcon className="w-3 h-3 text-sky-400" />
                     <span>Community Members</span>
-                    <span className="text-slate-600">({matchedMembers.length})</span>
+                    <span className="text-[var(--text-subtle)]">({matchedMembers.length})</span>
                   </div>
                   {matchedMembers.map((item) => {
                     const globalIdx = flattenedResults.indexOf(item);
@@ -430,10 +430,10 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
                         data-active={isSelected}
                         onClick={() => handleSelectResult(item)}
                         onMouseEnter={() => setSelectedIndex(globalIdx)}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all ${
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-violet-600/20 border border-violet-500/40 text-white'
-                            : 'hover:bg-white/5 text-slate-300 border border-transparent'
+                            ? 'bg-sky-500/15 border border-sky-500/35 text-[var(--text-primary)]'
+                            : 'hover:bg-white/5 text-[var(--text-muted)] border border-transparent'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -445,31 +445,31 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
                           />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-semibold text-white truncate">
+                              <span className="text-xs font-semibold text-[var(--text-primary)] truncate">
                                 {item.user.displayName}
                               </span>
                               {item.roleName && (
                                 <span
                                   className="text-[9px] px-1.5 py-0.2 rounded font-bold uppercase tracking-wider"
                                   style={{
-                                    backgroundColor: `${item.roleColor || '#7c3aed'}25`,
-                                    color: item.roleColor || '#a78bfa',
+                                    backgroundColor: `${item.roleColor || '#0284c7'}25`,
+                                    color: item.roleColor || '#38bdf8',
                                   }}
                                 >
                                   {item.roleName}
                                 </span>
                               )}
                             </div>
-                            <span className="text-[10px] text-slate-400 block truncate">
+                            <span className="text-[10px] text-[var(--text-muted)] block truncate">
                               @{item.user.username}
                               {item.user.customStatus ? ` • ${item.user.customStatus}` : ''}
                             </span>
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-1 text-[10px] text-slate-400 shrink-0 font-mono">
+                        <div className="flex items-center gap-1 text-[10px] text-[var(--text-muted)] shrink-0 font-mono">
                           <span>View Profile</span>
-                          <ArrowRight className="w-3 h-3 text-slate-500" />
+                          <ArrowRight className="w-3 h-3 text-[var(--text-subtle)]" />
                         </div>
                       </button>
                     );
@@ -480,10 +480,10 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
               {/* Category: Messages */}
               {(activeCategory === 'all' || activeCategory === 'messages') && matchedMessages.length > 0 && (
                 <div className="mb-2">
-                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                    <MessageSquare className="w-3 h-3 text-indigo-400" />
+                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
+                    <MessageSquare className="w-3 h-3 text-sky-400" />
                     <span>Matching Messages</span>
-                    <span className="text-slate-600">({matchedMessages.length})</span>
+                    <span className="text-[var(--text-subtle)]">({matchedMessages.length})</span>
                   </div>
                   {matchedMessages.map((item) => {
                     const globalIdx = flattenedResults.indexOf(item);
@@ -494,10 +494,10 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
                         data-active={isSelected}
                         onClick={() => handleSelectResult(item)}
                         onMouseEnter={() => setSelectedIndex(globalIdx)}
-                        className={`w-full flex items-start justify-between px-3 py-2.5 rounded-xl text-left transition-all ${
+                        className={`w-full flex items-start justify-between px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-violet-600/20 border border-violet-500/40 text-white'
-                            : 'hover:bg-white/5 text-slate-300 border border-transparent'
+                            ? 'bg-sky-500/15 border border-sky-500/35 text-[var(--text-primary)]'
+                            : 'hover:bg-white/5 text-[var(--text-muted)] border border-transparent'
                         }`}
                       >
                         <div className="flex items-start gap-2.5 min-w-0 flex-1">
@@ -508,25 +508,25 @@ export const GlobalCommunitySearch: React.FC<GlobalCommunitySearchProps> = ({ is
                           />
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-semibold text-white">
+                              <span className="text-xs font-semibold text-[var(--text-primary)]">
                                 {item.message.authorName}
                               </span>
-                              <span className="text-[10px] text-violet-400 bg-violet-500/10 px-1.5 py-0.2 rounded font-mono">
+                              <span className="water-badge">
                                 #{item.channelName}
                               </span>
-                              <span className="text-[10px] text-slate-500">
+                              <span className="text-[10px] text-[var(--text-subtle)]">
                                 {formatTimeAgo(item.message.createdAt)}
                               </span>
                             </div>
-                            <p className="text-xs text-slate-300 truncate mt-0.5 max-w-lg">
+                            <p className="text-xs text-[var(--text-muted)] truncate mt-0.5 max-w-lg">
                               {item.message.content}
                             </p>
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-1 text-[10px] text-slate-400 shrink-0 font-mono mt-1">
+                        <div className="flex items-center gap-1 text-[10px] text-[var(--text-muted)] shrink-0 font-mono mt-1">
                           <span>Jump</span>
-                          <ArrowRight className="w-3 h-3 text-slate-500" />
+                          <ArrowRight className="w-3 h-3 text-[var(--text-subtle)]" />
                         </div>
                       </button>
                     );

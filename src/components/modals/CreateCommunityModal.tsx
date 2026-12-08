@@ -8,7 +8,7 @@ export const CreateCommunityModal: React.FC = () => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [visibility, setVisibility] = useState<'public' | 'private'>('public');
-  const [iconColor, setIconColor] = useState('#6366f1');
+  const [iconColor, setIconColor] = useState('#0284c7');
 
   if (!isCreateCommunityOpen) return null;
 
@@ -22,25 +22,25 @@ export const CreateCommunityModal: React.FC = () => {
     setIsCreateCommunityOpen(false);
   };
 
-  const colorPresets = ['#6366f1', '#ec4899', '#10b981', '#f59e0b', '#8b5cf6', '#06b6d4', '#e11d48', '#3b82f6'];
+  const colorPresets = ['#0284c7', '#0ea5e9', '#38bdf8', '#06b6d4', '#3b82f6', '#f59e0b', '#ec4899', '#64748b'];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-lg bg-slate-950 border border-white/10 rounded-3xl shadow-2xl p-6 flex flex-col gap-4 animate-in fade-in zoom-in-95"
+        className="w-full max-w-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-3xl shadow-2xl p-6 flex flex-col gap-4 animate-in fade-in zoom-in-95"
       >
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
           <div>
-            <h2 className="text-base font-bold text-white tracking-tight">Create a Community</h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <h2 className="text-base font-bold text-[var(--text-primary)] tracking-tight">Create a Community</h2>
+            <p className="text-xs text-[var(--text-muted)] mt-0.5">
               Your server is where you and your friends hang out. Make yours and start talking.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setIsCreateCommunityOpen(false)}
-            className="p-1 rounded-lg text-slate-400 hover:text-white"
+            className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
             aria-label="Close create community modal"
           >
             <X className="w-5 h-5" />
@@ -49,32 +49,32 @@ export const CreateCommunityModal: React.FC = () => {
 
         {/* Community Name */}
         <div>
-          <label className="text-xs font-semibold text-slate-300 mb-1 block">Community Name</label>
+          <label className="text-xs font-semibold text-[var(--text-secondary)] mb-1 block">Community Name</label>
           <input
             type="text"
             required
             placeholder="e.g. Apex Vanguard / Cyber Study Group"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
         </div>
 
         {/* Description */}
         <div>
-          <label className="text-xs font-semibold text-slate-300 mb-1 block">Description</label>
+          <label className="text-xs font-semibold text-[var(--text-secondary)] mb-1 block">Description</label>
           <textarea
             rows={3}
             placeholder="What is your community about?"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full bg-slate-900 border border-white/10 rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl p-3 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
         </div>
 
         {/* Theme Color */}
         <div>
-          <label className="text-xs font-semibold text-slate-300 mb-1.5 block">Community Color Theme</label>
+          <label className="text-xs font-semibold text-[var(--text-secondary)] mb-1.5 block">Community Color Theme</label>
           <div className="flex items-center gap-2">
             {colorPresets.map((c) => (
               <button
@@ -82,8 +82,8 @@ export const CreateCommunityModal: React.FC = () => {
                 type="button"
                 onClick={() => setIconColor(c)}
                 style={{ backgroundColor: c }}
-                className={`w-7 h-7 rounded-full transition-transform ${
-                  iconColor === c ? 'scale-125 ring-2 ring-white shadow-lg' : 'hover:scale-110'
+                className={`w-7 h-7 rounded-full transition-transform cursor-pointer ${
+                  iconColor === c ? 'scale-125 ring-2 ring-sky-400 shadow-lg' : 'hover:scale-110'
                 }`}
               />
             ))}
@@ -92,53 +92,53 @@ export const CreateCommunityModal: React.FC = () => {
 
         {/* Visibility */}
         <div>
-          <label className="text-xs font-semibold text-slate-300 mb-1.5 block">Visibility</label>
+          <label className="text-xs font-semibold text-[var(--text-secondary)] mb-1.5 block">Visibility</label>
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => setVisibility('public')}
-              className={`flex items-start gap-2.5 p-3 rounded-2xl border text-left transition-all ${
+              className={`flex items-start gap-2.5 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 visibility === 'public'
-                  ? 'border-indigo-500 bg-indigo-600/20 text-white ring-2 ring-indigo-500/30'
-                  : 'border-white/5 bg-slate-900 text-slate-400'
+                  ? 'border-sky-400 bg-sky-500/15 text-[var(--text-primary)] ring-2 ring-sky-400/30'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]'
               }`}
             >
-              <Globe className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <Globe className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs font-bold text-white">Public</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Anyone can find and join</div>
+                <div className="text-xs font-bold text-[var(--text-primary)]">Public</div>
+                <div className="text-[10px] text-[var(--text-muted)] mt-0.5">Anyone can find and join</div>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => setVisibility('private')}
-              className={`flex items-start gap-2.5 p-3 rounded-2xl border text-left transition-all ${
+              className={`flex items-start gap-2.5 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 visibility === 'private'
-                  ? 'border-indigo-500 bg-indigo-600/20 text-white ring-2 ring-indigo-500/30'
-                  : 'border-white/5 bg-slate-900 text-slate-400'
+                  ? 'border-sky-400 bg-sky-500/15 text-[var(--text-primary)] ring-2 ring-sky-400/30'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)]'
               }`}
             >
               <Lock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs font-bold text-white">Private</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Invite link required to join</div>
+                <div className="text-xs font-bold text-[var(--text-primary)]">Private</div>
+                <div className="text-[10px] text-[var(--text-muted)] mt-0.5">Invite link required to join</div>
               </div>
             </button>
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border-subtle)]">
           <button
             type="button"
             onClick={() => setIsCreateCommunityOpen(false)}
-            className="px-4 py-2 text-xs font-medium text-slate-400 hover:text-white"
+            className="px-4 py-2 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition-colors shadow-md"
+            className="px-5 py-2.5 water-btn-primary text-white text-xs font-semibold rounded-xl cursor-pointer"
           >
             Create Server
           </button>

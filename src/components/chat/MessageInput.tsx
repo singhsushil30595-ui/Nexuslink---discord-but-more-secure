@@ -93,8 +93,8 @@ export const MessageInput: React.FC<MessageInputProps> = ({
 
   return (
     <div
-      className={`px-4 pb-4 pt-1 bg-[#0b0e17] shrink-0 transition-colors ${
-        isDragging ? 'bg-indigo-950/20 ring-2 ring-indigo-500/50' : ''
+      className={`px-4 pb-4 pt-1 bg-[var(--bg-canvas)] shrink-0 transition-colors ${
+        isDragging ? 'bg-sky-500/10 ring-2 ring-sky-400/50' : ''
       }`}
       onDragOver={(e) => {
         e.preventDefault();
@@ -118,15 +118,15 @@ export const MessageInput: React.FC<MessageInputProps> = ({
 
       {/* Replying-To Banner */}
       {replyingTo && (
-        <div className="flex items-center justify-between px-3 py-1.5 bg-slate-900 border border-white/10 rounded-t-xl text-xs text-slate-300">
+        <div className="flex items-center justify-between px-3 py-1.5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-t-xl text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2 truncate">
-            <CornerDownRight className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-            <span>Replying to <strong className="text-white">@{replyingTo.authorName}</strong></span>
-            <span className="italic truncate text-slate-400">"{replyingTo.contentSnippet}"</span>
+            <CornerDownRight className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+            <span>Replying to <strong className="text-[var(--text-primary)]">@{replyingTo.authorName}</strong></span>
+            <span className="italic truncate text-[var(--text-muted)]">"{replyingTo.contentSnippet}"</span>
           </div>
           <button
             onClick={onCancelReply}
-            className="p-1 rounded text-slate-400 hover:text-white transition-colors"
+            className="p-1 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
             title="Cancel reply"
             aria-label="Cancel reply"
           >
@@ -137,20 +137,20 @@ export const MessageInput: React.FC<MessageInputProps> = ({
 
       {/* Pending Attachments Strip */}
       {attachments.length > 0 && (
-        <div className="flex items-center gap-2 p-2 bg-slate-900/90 border border-white/10 rounded-t-xl overflow-x-auto custom-scrollbar">
+        <div className="flex items-center gap-2 p-2 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-t-xl overflow-x-auto custom-scrollbar">
           {attachments.map((att) => (
             <div
               key={att.id}
-              className="relative group/att flex items-center gap-2 p-2 bg-slate-800 rounded-lg border border-white/10 shrink-0"
+              className="relative group/att flex items-center gap-2 p-2 bg-[var(--bg-sidebar)] rounded-lg border border-[var(--border-subtle)] shrink-0"
             >
               {att.type === 'image' ? (
                 <img src={att.url} alt={att.name} className="w-10 h-10 object-cover rounded" />
               ) : (
-                <FileText className="w-6 h-6 text-indigo-400" />
+                <FileText className="w-6 h-6 text-sky-400" />
               )}
               <div className="min-w-0 max-w-[120px]">
-                <div className="text-[11px] font-medium text-white truncate">{att.name}</div>
-                <div className="text-[9px] text-slate-400">{(att.size / 1024).toFixed(1)} KB</div>
+                <div className="text-[11px] font-medium text-[var(--text-primary)] truncate">{att.name}</div>
+                <div className="text-[9px] text-[var(--text-muted)]">{(att.size / 1024).toFixed(1)} KB</div>
               </div>
               <button
                 onClick={() => setAttachments((prev) => prev.filter((a) => a.id !== att.id))}
@@ -167,9 +167,9 @@ export const MessageInput: React.FC<MessageInputProps> = ({
 
       {/* Main Composition Box */}
       <div
-        className={`bg-slate-900 border border-white/10 ${
+        className={`bg-[var(--bg-input)] border border-[var(--border-subtle)] ${
           replyingTo || attachments.length > 0 ? 'rounded-b-xl border-t-0' : 'rounded-xl'
-        } focus-within:border-indigo-500/50 focus-within:ring-1 focus-within:ring-indigo-500/30 transition-all shadow-inner`}
+        } focus-within:border-sky-400/50 focus-within:ring-1 focus-within:ring-sky-400/30 transition-all shadow-inner`}
       >
         <textarea
           value={content}
@@ -177,15 +177,15 @@ export const MessageInput: React.FC<MessageInputProps> = ({
           onKeyDown={handleKeyDown}
           placeholder={`Message ${channelName ? `#${channelName}` : 'conversation'}... (Enter to send, Shift+Enter for newline)`}
           rows={Math.min(5, Math.max(1, content.split('\n').length))}
-          className="w-full bg-transparent px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none resize-none font-sans"
+          className="w-full bg-transparent px-3 py-2.5 text-xs text-[var(--text-primary)] placeholder-[var(--text-subtle)] focus:outline-none resize-none font-sans"
         />
 
         {/* Bottom Toolbar: Attach, Markdown helpers, Emoji, Send */}
-        <div className="px-3 pb-2 flex items-center justify-between text-slate-400">
+        <div className="px-3 pb-2 flex items-center justify-between text-[var(--text-muted)]">
           <div className="flex items-center gap-1">
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="p-1.5 rounded-lg hover:text-white hover:bg-white/10 transition-colors"
+              className="p-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors cursor-pointer"
               title="Attach File or Media"
               aria-label="Attach File"
             >
@@ -194,7 +194,7 @@ export const MessageInput: React.FC<MessageInputProps> = ({
 
             <button
               onClick={() => insertMarkdown('****')}
-              className="p-1.5 rounded-lg hover:text-white hover:bg-white/10 transition-colors hidden sm:block"
+              className="p-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors hidden sm:block cursor-pointer"
               title="Bold (**text**)"
               aria-label="Insert Bold"
             >
@@ -203,7 +203,7 @@ export const MessageInput: React.FC<MessageInputProps> = ({
 
             <button
               onClick={() => insertMarkdown('**')}
-              className="p-1.5 rounded-lg hover:text-white hover:bg-white/10 transition-colors hidden sm:block"
+              className="p-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors hidden sm:block cursor-pointer"
               title="Italic (*text*)"
               aria-label="Insert Italic"
             >
@@ -212,7 +212,7 @@ export const MessageInput: React.FC<MessageInputProps> = ({
 
             <button
               onClick={() => insertMarkdown('``')}
-              className="p-1.5 rounded-lg hover:text-white hover:bg-white/10 transition-colors hidden sm:block"
+              className="p-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors hidden sm:block cursor-pointer"
               title="Code block (`code`)"
               aria-label="Insert Code"
             >
@@ -223,7 +223,7 @@ export const MessageInput: React.FC<MessageInputProps> = ({
           <div className="flex items-center gap-1.5 relative">
             <button
               onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-              className="p-1.5 rounded-lg hover:text-white hover:bg-white/10 transition-colors"
+              className="p-1.5 rounded-lg hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors cursor-pointer"
               title="Emoji Picker"
               aria-label="Emoji Picker"
             >
@@ -245,11 +245,11 @@ export const MessageInput: React.FC<MessageInputProps> = ({
             <button
               disabled={!content.trim() && attachments.length === 0}
               onClick={handleSend}
-              className="p-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-30 disabled:hover:bg-indigo-600 transition-colors shadow-sm"
+              className="w-8 h-8 water-bubble flex items-center justify-center text-white disabled:opacity-30 disabled:scale-100 transition-all cursor-pointer shadow-sm"
               title="Send Message"
               aria-label="Send Message"
             >
-              <Send className="w-4 h-4" />
+              <Send className="w-3.5 h-3.5 drop-shadow-sm" />
             </button>
           </div>
         </div>
@@ -258,8 +258,8 @@ export const MessageInput: React.FC<MessageInputProps> = ({
       {/* Typing Indicator Label */}
       <div className="h-4 px-1 mt-0.5">
         {activeTyping.length > 0 && (
-          <span className="text-[11px] text-indigo-400 font-medium animate-pulse flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+          <span className="text-[11px] text-sky-400 font-medium animate-pulse flex items-center gap-1.5">
+            <span className="water-dot" />
             {activeTyping.map((t) => t.userName).join(', ')}{' '}
             {activeTyping.length === 1 ? 'is' : 'are'} typing...
           </span>

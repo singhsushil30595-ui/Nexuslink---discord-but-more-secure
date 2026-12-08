@@ -19,7 +19,6 @@ import {
   Send,
   Lock,
   UserPlus,
-  Download,
 } from 'lucide-react';
 import { contactService, PlatformCapabilities } from '../../services/contactService.ts';
 import { firestoreService } from '../../services/firestoreService.ts';
@@ -31,7 +30,6 @@ export const FindFriendsModal: React.FC = () => {
   const {
     isFindFriendsOpen,
     setIsFindFriendsOpen,
-    setIsDownloadApkOpen,
     allUsers,
     currentUser,
     startDirectMessage,
@@ -335,22 +333,22 @@ export const FindFriendsModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 animate-in fade-in">
-      <div className="w-full max-w-2xl bg-[#0b0f19] border border-white/10 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-indigo-950/40 to-slate-900/60">
+        <div className="px-6 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between bg-[var(--bg-surface)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-              <Users className="w-5 h-5" />
+            <div className="water-bubble w-11 h-11 rounded-full flex items-center justify-center text-white shrink-0">
+              <Users className="w-5 h-5 text-sky-200" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
+              <h2 className="text-base font-bold text-[var(--text-primary)] tracking-tight flex items-center gap-2">
                 <span>Find Friends & Contacts</span>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-400 font-semibold px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3" />
+                <span className="water-badge">
+                  <ShieldCheck className="w-3 h-3 text-sky-400" />
                   Zero Fake Profiles
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--text-muted)]">
                 Discover real people you already know who use PulseGrid.
               </p>
             </div>
@@ -358,7 +356,7 @@ export const FindFriendsModal: React.FC = () => {
 
           <button
             onClick={() => setIsFindFriendsOpen(false)}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Close Find Friends"
           >
             <X className="w-5 h-5" />
@@ -367,45 +365,45 @@ export const FindFriendsModal: React.FC = () => {
 
         {/* First-Use Consent Banner (Shown if user hasn't explicitly consented) */}
         {showConsentPrompt && (
-          <div className="mx-6 mt-4 p-4 rounded-2xl bg-indigo-950/50 border border-indigo-500/30 flex flex-col gap-3">
+          <div className="mx-6 mt-4 p-4 rounded-2xl bg-[var(--bg-canvas)] border border-sky-400/30 flex flex-col gap-3">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-indigo-600/30 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
-                <Lock className="w-4 h-4" />
+              <div className="water-bubble w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0 mt-0.5">
+                <Lock className="w-4 h-4 text-sky-200" />
               </div>
               <div className="flex-1">
-                <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider">
                   Privacy-First Contact Discovery
                 </h3>
-                <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
                   Find people you already know who use this application. Your contacts are accessed only with your explicit permission.
                 </p>
-                <div className="mt-2 text-[11px] text-slate-400 space-y-1">
+                <div className="mt-2 text-[11px] text-[var(--text-muted)] space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-sky-400" />
                     <span>Raw address books are never uploaded or stored on any server.</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-sky-400" />
                     <span>Matching uses cryptographic, salted one-way hashes.</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-sky-400" />
                     <span>Only genuine registered accounts are ever displayed.</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-indigo-500/20">
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[var(--border-subtle)]">
               <button
                 onClick={handleDenyConsent}
-                className="px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white transition-colors"
+                className="px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 Not Now
               </button>
               <button
                 onClick={handleGrantConsent}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-md transition-all hover:scale-105"
+                className="px-5 py-2 water-btn-primary text-white rounded-xl text-xs font-semibold cursor-pointer shadow-md"
               >
                 Allow Contact Access
               </button>
@@ -414,20 +412,20 @@ export const FindFriendsModal: React.FC = () => {
         )}
 
         {/* Tab Selector & Platform Status */}
-        <div className="px-6 pt-4 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5">
-          <div className="flex items-center gap-1 p-1 bg-slate-900/80 border border-white/5 rounded-xl">
+        <div className="px-6 pt-4 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)]">
+          <div className="flex items-center gap-1 p-1 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-2xl">
             <button
               onClick={() => setActiveTab('device')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'device'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'water-pill'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
               <span>Device Contacts</span>
               {registeredMatches.length > 0 && (
-                <span className="ml-1 bg-emerald-500 text-black text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                <span className="water-badge ml-1">
                   {registeredMatches.length}
                 </span>
               )}
@@ -435,10 +433,10 @@ export const FindFriendsModal: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('direct_search')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'direct_search'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'water-pill'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               <Search className="w-3.5 h-3.5" />
@@ -447,10 +445,10 @@ export const FindFriendsModal: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('vcard')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'vcard'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'water-pill'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
@@ -459,13 +457,13 @@ export const FindFriendsModal: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-slate-400">
-              Platform: <strong className="text-slate-200">{capabilities.platformLabel}</strong>
+            <span className="text-[11px] text-[var(--text-muted)]">
+              Platform: <strong className="text-[var(--text-primary)]">{capabilities.platformLabel}</strong>
             </span>
             {hasConsented && (
               <button
                 onClick={handleRevokeConsent}
-                className="text-[10px] text-rose-400 hover:text-rose-300 underline"
+                className="text-[10px] text-rose-400 hover:text-rose-300 underline cursor-pointer"
                 title="Revoke access and clear contact discovery data"
               >
                 Revoke Access
@@ -475,7 +473,7 @@ export const FindFriendsModal: React.FC = () => {
         </div>
 
         {/* Main Content Area */}
-        <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5 custom-scrollbar bg-[var(--bg-canvas)]">
           {errorNotice && (
             <div className="p-4 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-rose-200 text-xs flex flex-col gap-3">
               <div className="flex items-start justify-between gap-3">
@@ -491,7 +489,7 @@ export const FindFriendsModal: React.FC = () => {
                     setErrorNotice(null);
                     setErrorType(null);
                   }}
-                  className="p-1.5 rounded-lg text-rose-400 hover:text-white hover:bg-white/10 transition-colors"
+                  className="p-1.5 rounded-lg text-rose-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                   aria-label="Dismiss notice"
                 >
                   <X className="w-4 h-4" />
@@ -504,28 +502,17 @@ export const FindFriendsModal: React.FC = () => {
                   <>
                     <button
                       onClick={handleOpenDirectApp}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-colors"
+                      className="water-btn-primary flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-white font-semibold transition-colors cursor-pointer"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Open Full Screen in New Tab</span>
                     </button>
                     <button
                       onClick={handleCopyDirectUrl}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[var(--text-primary)] transition-colors cursor-pointer"
                     >
-                      {copiedDirectUrl ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedDirectUrl ? <Check className="w-3.5 h-3.5 text-sky-400" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedDirectUrl ? 'URL Copied!' : 'Copy Direct App URL'}</span>
-                    </button>
-                    <button
-                      onClick={() => {
-                        setErrorNotice(null);
-                        setIsFindFriendsOpen(false);
-                        setIsDownloadApkOpen(true);
-                      }}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-colors"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Download Native APK</span>
                     </button>
                   </>
                 )}
@@ -535,7 +522,7 @@ export const FindFriendsModal: React.FC = () => {
                     setErrorNotice(null);
                     setActiveTab('direct_search');
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[var(--text-primary)] transition-colors cursor-pointer"
                 >
                   <Search className="w-3.5 h-3.5" />
                   <span>Search by Phone / Email Instead</span>
@@ -546,7 +533,7 @@ export const FindFriendsModal: React.FC = () => {
                     setErrorNotice(null);
                     setActiveTab('vcard');
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[var(--text-primary)] transition-colors cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Import vCard (.vcf)</span>
@@ -554,7 +541,7 @@ export const FindFriendsModal: React.FC = () => {
 
                 <button
                   onClick={handleLoadSampleContacts}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-sky-300 transition-colors cursor-pointer"
                 >
                   <span>Try Test Sandbox</span>
                 </button>
@@ -578,30 +565,30 @@ export const FindFriendsModal: React.FC = () => {
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       onClick={handleOpenDirectApp}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-semibold border border-amber-500/40 transition-colors"
+                      className="water-pill flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="w-3.5 h-3.5 text-sky-400" />
                       <span>Open in New Tab</span>
                     </button>
                     <button
                       onClick={handleCopyDirectUrl}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+                      className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition-colors cursor-pointer"
                       title="Copy URL for Android Chrome"
                     >
-                      {copiedDirectUrl ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedDirectUrl ? <Check className="w-3.5 h-3.5 text-sky-400" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                 </div>
               )}
 
               {/* Device action bar */}
-              <div className="p-4 rounded-2xl bg-slate-900/60 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <Smartphone className="w-4 h-4 text-indigo-400" />
+                  <h3 className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
+                    <Smartphone className="w-4 h-4 text-sky-400" />
                     <span>Device Address Book Discovery</span>
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     {capabilities.canUsePickerDirectly
                       ? 'Select contacts from your Android device address book to find registered friends.'
                       : capabilities.isInIframe
@@ -615,7 +602,7 @@ export const FindFriendsModal: React.FC = () => {
                     <button
                       onClick={handleSelectDeviceContacts}
                       disabled={isLoading}
-                      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md transition-all hover:scale-105 shrink-0 disabled:opacity-50"
+                      className="water-btn-primary flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-white text-xs font-semibold shrink-0 disabled:opacity-50 cursor-pointer shadow-md"
                     >
                       {isLoading ? (
                         <>
@@ -632,7 +619,7 @@ export const FindFriendsModal: React.FC = () => {
                   ) : capabilities.isInIframe && capabilities.isAndroid ? (
                     <button
                       onClick={handleOpenDirectApp}
-                      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md transition-all hover:scale-105 shrink-0"
+                      className="water-btn-primary flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-semibold shrink-0 cursor-pointer shadow-md"
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span>Open in Chrome Tab</span>
@@ -640,7 +627,7 @@ export const FindFriendsModal: React.FC = () => {
                   ) : (
                     <button
                       onClick={() => setActiveTab('direct_search')}
-                      className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors shrink-0"
+                      className="water-btn-primary flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-white text-xs font-semibold shrink-0 cursor-pointer"
                     >
                       <Search className="w-3.5 h-3.5" />
                       <span>Lookup by Phone/User</span>
@@ -650,7 +637,7 @@ export const FindFriendsModal: React.FC = () => {
                   <button
                     onClick={handleLoadSampleContacts}
                     title="Load sample device contacts to test zero-knowledge matching in this preview without a phone"
-                    className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors shrink-0"
+                    className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[var(--text-secondary)] text-xs font-medium transition-colors shrink-0 cursor-pointer"
                   >
                     <span>Test Sandbox</span>
                   </button>
@@ -660,20 +647,20 @@ export const FindFriendsModal: React.FC = () => {
               {/* Matched Registered Users List */}
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <UserCheck className="w-4 h-4 text-emerald-400" />
+                  <h3 className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
+                    <UserCheck className="w-4 h-4 text-sky-400" />
                     <span>Registered PulseGrid Friends ({filteredMatches.length})</span>
                   </h3>
 
                   {registeredMatches.length > 3 && (
                     <div className="relative">
-                      <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                       <input
                         type="text"
                         placeholder="Filter matched friends..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="bg-slate-900 border border-white/10 rounded-lg pl-7 pr-3 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                        className="bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl pl-7 pr-3 py-1 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-1 focus:ring-sky-500"
                       />
                     </div>
                   )}
@@ -686,7 +673,7 @@ export const FindFriendsModal: React.FC = () => {
                       return (
                         <div
                           key={user.id}
-                          className="p-3.5 rounded-2xl bg-slate-900/90 border border-emerald-500/20 shadow-sm flex items-center justify-between gap-3 hover:border-emerald-500/40 transition-colors"
+                          className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm flex items-center justify-between gap-3 hover:border-sky-500/40 transition-colors"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <Avatar
@@ -696,16 +683,16 @@ export const FindFriendsModal: React.FC = () => {
                               size="md"
                             />
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-white truncate flex items-center gap-1.5">
+                              <div className="text-xs font-bold text-[var(--text-primary)] truncate flex items-center gap-1.5">
                                 <span>{user.displayName}</span>
-                                <span className="text-[9px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.2 rounded-full font-semibold">
+                                <span className="water-badge">
                                   Matched by {m.matchedIdentifier}
                                 </span>
                               </div>
-                              <div className="text-[11px] text-slate-400 truncate">
+                              <div className="text-[11px] text-[var(--text-muted)] truncate">
                                 @{user.username}
                               </div>
-                              <div className="text-[10px] text-slate-500 truncate mt-0.5">
+                              <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
                                 In contacts as: "{m.contactName}"
                               </div>
                             </div>
@@ -713,10 +700,10 @@ export const FindFriendsModal: React.FC = () => {
 
                           <button
                             onClick={() => handleStartChatWithUser(user.id)}
-                            className="p-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 border border-indigo-500/30 text-indigo-300 hover:text-white transition-all shrink-0 flex items-center gap-1.5 text-xs font-semibold"
+                            className="water-btn-primary px-3 py-1.5 rounded-xl text-white transition-all shrink-0 flex items-center gap-1.5 text-xs font-semibold cursor-pointer shadow-md"
                             title={`Start conversation with ${user.displayName}`}
                           >
-                            <MessageSquare className="w-4 h-4" />
+                            <MessageSquare className="w-3.5 h-3.5" />
                             <span className="hidden sm:inline">Message</span>
                           </button>
                         </div>
@@ -724,12 +711,12 @@ export const FindFriendsModal: React.FC = () => {
                     })}
                   </div>
                 ) : (
-                  <div className="p-8 rounded-2xl bg-slate-900/40 border border-white/5 flex flex-col items-center justify-center text-center gap-2">
-                    <div className="w-12 h-12 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center">
-                      <Users className="w-6 h-6" />
+                  <div className="p-8 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex flex-col items-center justify-center text-center gap-2">
+                    <div className="water-bubble w-12 h-12 rounded-full flex items-center justify-center text-white">
+                      <Users className="w-6 h-6 text-sky-200" />
                     </div>
-                    <div className="text-sm font-semibold text-white">No friends found yet.</div>
-                    <p className="text-xs text-slate-400 max-w-sm">
+                    <div className="text-sm font-semibold text-[var(--text-primary)]">No friends found yet.</div>
+                    <p className="text-xs text-[var(--text-muted)] max-w-sm">
                       {deviceContacts.length > 0
                         ? 'None of your selected contacts have registered accounts on PulseGrid yet. Invite them below!'
                         : 'Select contacts from your device address book above to discover friends registered on PulseGrid.'}
@@ -740,23 +727,23 @@ export const FindFriendsModal: React.FC = () => {
 
               {/* Unregistered Contacts to Invite */}
               {unregisteredContacts.length > 0 && (
-                <div className="flex flex-col gap-3 pt-2 border-t border-white/5">
+                <div className="flex flex-col gap-3 pt-2 border-t border-[var(--border-subtle)]">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                        <Share2 className="w-4 h-4 text-indigo-400" />
+                      <h3 className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
+                        <Share2 className="w-4 h-4 text-sky-400" />
                         <span>Invite Contacts ({unregisteredContacts.length})</span>
                       </h3>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
+                      <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
                         These contacts are not registered on PulseGrid yet. Send them an invite link.
                       </p>
                     </div>
 
                     <button
                       onClick={handleCopyGeneralInvite}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
                     >
-                      {copiedInvite ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedInvite ? <Check className="w-3.5 h-3.5 text-sky-400" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedInvite ? 'Copied' : 'Copy Invite Link'}</span>
                     </button>
                   </div>
@@ -765,11 +752,11 @@ export const FindFriendsModal: React.FC = () => {
                     {unregisteredContacts.map((contact, idx) => (
                       <div
                         key={idx}
-                        className="p-2.5 rounded-xl bg-slate-900/60 border border-white/5 flex items-center justify-between gap-3"
+                        className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between gap-3"
                       >
                         <div className="min-w-0">
-                          <div className="text-xs font-semibold text-slate-200 truncate">{contact.contactName}</div>
-                          <div className="text-[10px] text-slate-500 truncate">
+                          <div className="text-xs font-semibold text-[var(--text-primary)] truncate">{contact.contactName}</div>
+                          <div className="text-[10px] text-[var(--text-muted)] truncate">
                             {contact.suggestedPhone || contact.suggestedEmail || 'No phone/email displayed'}
                           </div>
                         </div>
@@ -782,9 +769,9 @@ export const FindFriendsModal: React.FC = () => {
                               email: contact.suggestedEmail,
                             })
                           }
-                          className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 border border-indigo-500/30 text-indigo-300 hover:text-white text-xs font-semibold transition-colors"
+                          className="water-pill flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold cursor-pointer"
                         >
-                          <Send className="w-3 h-3" />
+                          <Send className="w-3 h-3 text-sky-400" />
                           <span>Invite</span>
                         </button>
                       </div>
@@ -799,27 +786,27 @@ export const FindFriendsModal: React.FC = () => {
           {activeTab === 'direct_search' && (
             <div className="flex flex-col gap-5 max-w-lg mx-auto w-full">
               <div>
-                <h3 className="text-sm font-bold text-white">Direct Account Lookup</h3>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                <h3 className="text-sm font-bold text-[var(--text-primary)]">Direct Account Lookup</h3>
+                <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
                   Look up a friend by their international phone number (e.g. <code>+91 98765 43210</code>), email, or exact <code>@username</code> without needing full contact access.
                 </p>
               </div>
 
               <form onSubmit={handleDirectSearch} className="flex gap-2">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                   <input
                     type="text"
                     required
                     placeholder="Enter phone number (+91...), email, or @username..."
                     value={directQuery}
                     onChange={(e) => setDirectQuery(e.target.value)}
-                    className="w-full bg-slate-900 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-xl pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-sky-500"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold transition-colors shrink-0"
+                  className="px-5 py-2 water-btn-primary text-white rounded-xl text-xs font-semibold transition-colors shrink-0 cursor-pointer"
                 >
                   Search
                 </button>
@@ -829,7 +816,7 @@ export const FindFriendsModal: React.FC = () => {
               {hasSearchedDirect && (
                 <div className="pt-2">
                   {directMatchedUser ? (
-                    <div className="p-4 rounded-2xl bg-slate-900 border border-emerald-500/30 flex items-center justify-between gap-3">
+                    <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-sky-400/40 flex items-center justify-between gap-3 shadow-md">
                       <div className="flex items-center gap-3">
                         <Avatar
                           name={directMatchedUser.displayName}
@@ -838,9 +825,9 @@ export const FindFriendsModal: React.FC = () => {
                           size="md"
                         />
                         <div>
-                          <div className="text-xs font-bold text-white">{directMatchedUser.displayName}</div>
-                          <div className="text-[11px] text-slate-400">@{directMatchedUser.username}</div>
-                          <div className="text-[10px] text-emerald-400 font-medium mt-0.5">
+                          <div className="text-xs font-bold text-[var(--text-primary)]">{directMatchedUser.displayName}</div>
+                          <div className="text-[11px] text-[var(--text-muted)]">@{directMatchedUser.username}</div>
+                          <div className="text-[10px] text-sky-400 font-medium mt-0.5">
                             ✓ Registered PulseGrid Account
                           </div>
                         </div>
@@ -848,17 +835,17 @@ export const FindFriendsModal: React.FC = () => {
 
                       <button
                         onClick={() => handleStartChatWithUser(directMatchedUser.id)}
-                        className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5"
+                        className="px-4 py-2 water-btn-primary text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-md"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>Message</span>
                       </button>
                     </div>
                   ) : (
-                    <div className="p-6 rounded-2xl bg-slate-900/60 border border-white/5 text-center flex flex-col items-center gap-2">
+                    <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-center flex flex-col items-center gap-2">
                       <AlertCircle className="w-8 h-8 text-amber-400/80" />
-                      <div className="text-xs font-bold text-white">No registered user found</div>
-                      <p className="text-[11px] text-slate-400 max-w-xs">
+                      <div className="text-xs font-bold text-[var(--text-primary)]">No registered user found</div>
+                      <p className="text-[11px] text-[var(--text-muted)] max-w-xs">
                         "{directQuery}" is not registered on PulseGrid yet or has disabled contact discovery in their privacy settings.
                       </p>
                       <button
@@ -869,9 +856,9 @@ export const FindFriendsModal: React.FC = () => {
                             email: directQuery.includes('@') ? directQuery : undefined,
                           })
                         }
-                        className="mt-2 px-4 py-1.5 bg-indigo-600/30 hover:bg-indigo-600 text-indigo-300 hover:text-white rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 border border-indigo-500/40"
+                        className="mt-2 px-4 py-2 water-pill text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Send className="w-3.5 h-3.5" />
+                        <Send className="w-3.5 h-3.5 text-sky-400" />
                         <span>Invite "{directQuery}" to PulseGrid</span>
                       </button>
                     </div>
@@ -885,17 +872,17 @@ export const FindFriendsModal: React.FC = () => {
           {activeTab === 'vcard' && (
             <div className="flex flex-col gap-4 max-w-lg mx-auto w-full">
               <div>
-                <h3 className="text-sm font-bold text-white">Import Contacts from vCard (.vcf)</h3>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                <h3 className="text-sm font-bold text-[var(--text-primary)]">Import Contacts from vCard (.vcf)</h3>
+                <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
                   Export your contacts from Google Contacts (contacts.google.com) or Apple Contacts as a <code>.vcf</code> file and import here.
                   Parsing is executed 100% locally on your device without sending contacts to any server.
                 </p>
               </div>
 
-              <label className="p-6 rounded-2xl border-2 border-dashed border-white/10 hover:border-indigo-500/50 bg-slate-900/40 hover:bg-slate-900 flex flex-col items-center justify-center text-center cursor-pointer transition-colors gap-2">
-                <FileText className="w-8 h-8 text-indigo-400" />
-                <span className="text-xs font-semibold text-white">Click to select or drop a .vcf file</span>
-                <span className="text-[10px] text-slate-500">Supports vCard 2.1, 3.0, and 4.0</span>
+              <label className="p-6 rounded-2xl border-2 border-dashed border-[var(--border-subtle)] hover:border-sky-500/50 bg-[var(--bg-surface)] flex flex-col items-center justify-center text-center cursor-pointer transition-colors gap-2">
+                <FileText className="w-8 h-8 text-sky-400" />
+                <span className="text-xs font-semibold text-[var(--text-primary)]">Click to select or drop a .vcf file</span>
+                <span className="text-[10px] text-[var(--text-muted)]">Supports vCard 2.1, 3.0, and 4.0</span>
                 <input
                   type="file"
                   accept=".vcf,text/vcard,text/x-vcard"
@@ -908,15 +895,15 @@ export const FindFriendsModal: React.FC = () => {
         </div>
 
         {/* Modal Footer with Privacy Guarantee */}
-        <div className="px-6 py-3 border-t border-white/5 bg-[#080b12] flex items-center justify-between text-[11px] text-slate-500">
+        <div className="px-6 py-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-between text-[11px] text-[var(--text-muted)]">
           <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
             <span>Zero-Knowledge Matching: Raw contacts are never stored or logged.</span>
           </div>
 
           <button
             onClick={() => setIsFindFriendsOpen(false)}
-            className="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition-colors"
+            className="px-4 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[var(--text-primary)] text-xs font-semibold transition-colors cursor-pointer"
           >
             Done
           </button>

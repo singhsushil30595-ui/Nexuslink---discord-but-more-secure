@@ -330,7 +330,7 @@ export const firestoreService = {
   subscribeChannelMessages(channelId: string, callback: (messages: Message[]) => void): () => void {
     const path = `channels/${channelId}/messages`;
     try {
-      const q = query(collection(db, 'channels', channelId, 'messages'), orderBy('createdAt', 'asc'));
+      const q = query(collection(db, 'channels', channelId, 'messages'), orderBy('createdAt', 'asc'), limit(100));
       return onSnapshot(
         q,
         (snapshot) => {
@@ -347,6 +347,7 @@ export const firestoreService = {
               isPinned: Boolean(data.isPinned),
               isEdited: Boolean(data.isEdited),
               reactions: data.reactions || {},
+              readBy: data.readBy || [],
               createdAt: data.createdAt || Date.now(),
             });
           });

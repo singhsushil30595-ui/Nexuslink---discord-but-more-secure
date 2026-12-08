@@ -5,6 +5,7 @@ import { defineConfig, Plugin } from 'vite';
 import { setupWebSocketServer } from './server/wsHandler.ts';
 import { handleContactMatchRequest } from './server/contactMatcher.ts';
 import { handleApkDownloadRoutes } from './server/apkDownloadHandler.ts';
+import { handleSqlApiRequest } from './server/sqlApiHandler.ts';
 
 function pulsegridWsPlugin(): Plugin {
   return {
@@ -15,6 +16,9 @@ function pulsegridWsPlugin(): Plugin {
           return;
         }
         if (handleContactMatchRequest(req, res)) {
+          return;
+        }
+        if (handleSqlApiRequest(req, res)) {
           return;
         }
         next();
@@ -33,7 +37,7 @@ export default defineConfig(() => {
     plugins: [react(), tailwindcss(), pulsegridWsPlugin()],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

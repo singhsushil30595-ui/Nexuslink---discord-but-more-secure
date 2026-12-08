@@ -35,10 +35,10 @@ export const Avatar: React.FC<AvatarProps> = ({
   };
 
   const statusColorMap: Record<UserStatus, string> = {
-    online: 'bg-emerald-500',
+    online: 'water-dot',
     idle: 'bg-amber-400',
     dnd: 'bg-rose-500',
-    offline: 'bg-slate-500',
+    offline: 'bg-slate-400',
   };
 
   const initials = name
@@ -69,7 +69,7 @@ export const Avatar: React.FC<AvatarProps> = ({
 
       {status && (
         <span
-          className={`absolute bottom-0 right-0 rounded-full ring-neutral-900 ${statusColorMap[status]} ${statusSizeMap[size]}`}
+          className={`absolute bottom-0 right-0 rounded-full ring-[var(--bg-surface)] ${statusColorMap[status]} ${statusSizeMap[size]}`}
           title={`Status: ${status}`}
           aria-label={`Status: ${status}`}
         />

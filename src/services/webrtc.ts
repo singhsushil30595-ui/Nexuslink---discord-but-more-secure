@@ -152,6 +152,21 @@ class WebRTCManager {
     this.speakingCallback = callback;
   }
 
+  /**
+   * Get raw FFT frequency bins from the AnalyserNode for audio visualizers
+   */
+  public getByteFrequencyData(dataArray: Uint8Array): void {
+    if (this.analyser && !this.isMuted && !this.isDeafened) {
+      this.analyser.getByteFrequencyData(dataArray as any);
+    } else {
+      dataArray.fill(0);
+    }
+  }
+
+  public getAnalyser(): AnalyserNode | null {
+    return this.analyser;
+  }
+
   public onRemoteTrack(callback: TrackCallback) {
     this.onRemoteTrackCallback = callback;
   }
